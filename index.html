@@ -21,18 +21,30 @@
       border-bottom: 2px solid rgba(255,255,255,0.8);
       box-shadow: 0 4px 15px rgba(0, 20, 60, 0.5);
       padding: 12px 20px;
-      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 15px;
       backdrop-filter: blur(8px);
+    }
+    .avatar-perfil {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      border: 3px solid #ffffff;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.5), inset 0 2px 6px rgba(255,255,255,0.8);
+      object-fit: cover;
+      background: #004499;
     }
     .logo {
       display: inline-block;
-      font-size: 32px;
+      font-size: 30px;
       font-weight: 900;
       letter-spacing: 1px;
       color: #ffffff;
       text-shadow: 0 2px 0 #004499, 0 4px 10px rgba(0,0,0,0.5);
       background: linear-gradient(180deg, #b8ff3b 0%, #52c41a 50%, #237804 100%);
-      padding: 6px 26px;
+      padding: 6px 24px;
       border-radius: 30px;
       border: 3px solid #ffffff;
       box-shadow: inset 0 3px 6px rgba(255,255,255,0.8), 0 4px 10px rgba(0,0,0,0.4);
@@ -89,6 +101,7 @@
       border-radius: 22px;
       border: 2px solid rgba(255,255,255,0.5);
       box-shadow: inset 0 0 20px rgba(0,150,255,0.4), 0 8px 25px rgba(0,0,0,0.4);
+      margin-bottom: 30px;
     }
     .cuadro-juego {
       position: relative;
@@ -140,11 +153,25 @@
     .cuadro-juego:hover .nombre-hover {
       opacity: 1;
     }
+    .caja-comentarios {
+      background: rgba(0, 30, 80, 0.65);
+      border: 2px solid rgba(255,255,255,0.7);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+      backdrop-filter: blur(8px);
+    }
+    .caja-comentarios h3 {
+      margin-top: 0;
+      text-align: center;
+      text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+    }
   </style>
 </head>
 <body>
 
   <header>
+    <img id="foto-perfil" class="avatar-perfil" alt="Perfil Tobiascrea">
     <div class="logo">TOBIASCREA</div>
   </header>
 
@@ -156,9 +183,37 @@
     </div>
 
     <div class="muro-friv" id="muro"></div>
+
+    <div class="caja-comentarios">
+      <h3>💬 Dejá tu comentario sobre los juegos</h3>
+      <script src="https://giscus.app"
+        data-repo="Tobiascrea/tobiascrea.github.io"
+        data-repo-id="R_kgDOWaM-4w"
+        data-category="General"
+        data-category-id="DIC_kwDOWaM-484DN8WG"
+        data-mapping="pathname"
+        data-strict="0"
+        data-reactions-enabled="1"
+        data-emit-metadata="0"
+        data-input-position="top"
+        data-theme="transparent_dark"
+        data-lang="es"
+        crossorigin="anonymous"
+        async>
+      </script>
+    </div>
   </div>
 
   <script>
+    fetch("https://api.scratch." + "mit.edu/users/Tobiascrea")
+      .then(res => res.json())
+      .then(data => {
+        document.getElementById("foto-perfil").src = data.profile.images["90x90"];
+      })
+      .catch(() => {
+        document.getElementById("foto-perfil").src = "https://uploads.scratch." + "mit.edu/get_image/project/1043431630_90x90.png";
+      });
+
     const misJuegos = [
       { id: "1043431630", nombre: "gato caza ratones 1.0" }
     ];
