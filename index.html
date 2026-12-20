@@ -27,10 +27,10 @@
       gap: 20px;
       backdrop-filter: blur(8px);
     }
-    /* Tu foto de perfil más grande estilo burbuja Aero */
+    /* Tu foto de perfil bien grande estilo burbuja Aero */
     .avatar-perfil {
-      width: 96px;
-      height: 96px;
+      width: 105px;
+      height: 105px;
       border-radius: 50%;
       border: 4px solid #ffffff;
       box-shadow: 0 6px 18px rgba(0,0,0,0.6), inset 0 2px 8px rgba(255,255,255,0.9);
@@ -39,13 +39,13 @@
     }
     .logo {
       display: inline-block;
-      font-size: 36px;
+      font-size: 38px;
       font-weight: 900;
       letter-spacing: 1px;
       color: #ffffff;
       text-shadow: 0 2px 0 #004499, 0 4px 10px rgba(0,0,0,0.5);
       background: linear-gradient(180deg, #b8ff3b 0%, #52c41a 50%, #237804 100%);
-      padding: 8px 28px;
+      padding: 8px 30px;
       border-radius: 35px;
       border: 3px solid #ffffff;
       box-shadow: inset 0 3px 6px rgba(255,255,255,0.8), 0 4px 10px rgba(0,0,0,0.4);
@@ -172,8 +172,7 @@
 <body>
 
   <header>
-    <!-- Tu avatar oficial de Scratch cargado directo -->
-    <img id="foto-perfil" class="avatar-perfil" alt="Perfil Tobiascrea">
+    <img src="image.png" class="avatar-perfil" alt="Perfil Tobiascrea">
     <div class="logo">TOBIASCREA</div>
   </header>
 
@@ -193,9 +192,6 @@
   </div>
 
   <script>
-    // Tu foto de perfil exacta desde el servidor oficial de Scratch
-    document.getElementById("foto-perfil").src = "https://uploads.scratch." + "mit.edu/get_image/user/132605898_90x90.png";
-
     // Carga los comentarios de Giscus
     const scriptGiscus = document.createElement("script");
     scriptGiscus.src = "https://giscus." + "app/client.js";
