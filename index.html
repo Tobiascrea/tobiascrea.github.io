@@ -15,7 +15,41 @@
       background-attachment: fixed;
       color: white;
       min-height: 100vh;
+      overflow-x: hidden;
     }
+
+    /* Burbujas Frutiger Aero flotando en el fondo */
+    .burbujas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+    .burbuja {
+      position: absolute;
+      bottom: -120px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.85), rgba(255,255,255,0.2) 55%, rgba(0,210,255,0.4) 100%);
+      border: 1px solid rgba(255,255,255,0.7);
+      box-shadow: inset 0 0 12px rgba(255,255,255,0.8);
+      animation: subir linear infinite;
+    }
+    @keyframes subir {
+      0% { transform: translateY(0) scale(1); opacity: 0; }
+      15% { opacity: 0.75; }
+      85% { opacity: 0.75; }
+      100% { transform: translateY(-115vh) scale(1.1); opacity: 0; }
+    }
+
+    header, .contenedor {
+      position: relative;
+      z-index: 1;
+    }
+
     header {
       background: linear-gradient(180deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.2) 50%, rgba(0,110,220,0.4) 51%, rgba(0,170,255,0.5) 100%);
       border-bottom: 2px solid rgba(255,255,255,0.8);
@@ -27,7 +61,6 @@
       gap: 20px;
       backdrop-filter: blur(8px);
     }
-    /* Tu foto de perfil bien grande estilo burbuja Aero */
     .avatar-perfil {
       width: 105px;
       height: 105px;
@@ -55,59 +88,98 @@
       margin: 25px auto;
       padding: 0 15px;
     }
+
+    /* Zona donde se abre el juego seleccionado */
     #zona-juego {
       display: none;
-      margin: 0 auto 25px auto;
-      max-width: 600px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.4), rgba(0,40,100,0.7));
-      border: 3px solid rgba(255,255,255,0.85);
-      border-radius: 24px;
-      padding: 18px;
+      margin: 0 auto 28px auto;
+      max-width: 680px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(0,40,100,0.82));
+      border: 3px solid rgba(255,255,255,0.9);
+      border-radius: 26px;
+      padding: 20px;
       text-align: center;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6), inset 0 2px 10px rgba(255,255,255,0.7);
-      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 35px rgba(0,0,0,0.65), inset 0 2px 12px rgba(255,255,255,0.8);
+      backdrop-filter: blur(12px);
     }
     #titulo-juego-activo {
-      margin: 0 0 12px 0;
-      font-size: 22px;
-      text-shadow: 0 2px 4px rgba(0,0,0,0.7);
+      margin: 0 0 14px 0;
+      font-size: 25px;
+      text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+    }
+    .botones-juego {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 15px;
+    }
+    .btn-aero {
+      color: white;
+      border: 2px solid white;
+      padding: 8px 20px;
+      border-radius: 20px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: inset 0 2px 4px rgba(255,255,255,0.8), 0 3px 8px rgba(0,0,0,0.4);
+      transition: transform 0.15s, filter 0.15s;
+    }
+    .btn-aero:hover {
+      filter: brightness(1.15);
+      transform: scale(1.04);
     }
     .btn-cerrar {
       background: linear-gradient(180deg, #ff8585 0%, #ff1e1e 50%, #b30000 100%);
-      color: white;
-      border: 2px solid white;
-      padding: 8px 22px;
-      border-radius: 20px;
-      font-size: 16px;
-      font-weight: bold;
-      cursor: pointer;
-      margin-bottom: 14px;
-      box-shadow: inset 0 2px 4px rgba(255,255,255,0.7), 0 3px 8px rgba(0,0,0,0.4);
     }
-    .btn-cerrar:hover {
-      filter: brightness(1.15);
+    .btn-pantalla {
+      background: linear-gradient(180deg, #69dbff 0%, #0088ff 50%, #004499 100%);
     }
     iframe {
       border-radius: 14px;
       border: 3px solid #ffffff;
       box-shadow: 0 6px 20px rgba(0,0,0,0.6);
       max-width: 100%;
+      background: #000;
     }
+
+    /* Caja de descripción y créditos del juego */
+    .info-juego {
+      margin-top: 16px;
+      background: rgba(0, 20, 60, 0.65);
+      border: 2px solid rgba(255,255,255,0.6);
+      border-radius: 16px;
+      padding: 14px 18px;
+      text-align: left;
+      box-shadow: inset 0 2px 8px rgba(0,0,0,0.4);
+    }
+    .info-juego p {
+      margin: 6px 0;
+      font-size: 15px;
+      line-height: 1.4;
+    }
+    .etiqueta-info {
+      color: #b8ff3b;
+      font-weight: bold;
+    }
+
+    /* Muro estilo Friv */
     .muro-friv {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
-      gap: 10px;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 12px;
       background: rgba(0, 30, 80, 0.45);
-      padding: 15px;
-      border-radius: 22px;
-      border: 2px solid rgba(255,255,255,0.5);
+      padding: 18px;
+      border-radius: 24px;
+      border: 2px solid rgba(255,255,255,0.55);
       box-shadow: inset 0 0 20px rgba(0,150,255,0.4), 0 8px 25px rgba(0,0,0,0.4);
       margin-bottom: 30px;
+      backdrop-filter: blur(4px);
     }
     .cuadro-juego {
       position: relative;
       aspect-ratio: 4 / 3;
-      border-radius: 14px;
+      border-radius: 15px;
       overflow: hidden;
       cursor: pointer;
       border: 2px solid rgba(255,255,255,0.85);
@@ -126,7 +198,7 @@
       pointer-events: none;
     }
     .cuadro-juego:hover {
-      transform: scale(1.12);
+      transform: scale(1.1);
       z-index: 10;
       border-color: #b8ff3b;
       box-shadow: 0 0 18px #7cff00, 0 6px 15px rgba(0,0,0,0.6);
@@ -142,18 +214,20 @@
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(0, 25, 70, 0.85);
+      background: rgba(0, 25, 70, 0.88);
       color: #fff;
       font-size: 12px;
       font-weight: bold;
       text-align: center;
-      padding: 4px;
+      padding: 5px;
       opacity: 0;
       transition: opacity 0.2s;
     }
     .cuadro-juego:hover .nombre-hover {
       opacity: 1;
     }
+
+    /* Caja de comentarios */
     .caja-comentarios {
       background: rgba(0, 30, 80, 0.65);
       border: 2px solid rgba(255,255,255,0.7);
@@ -171,6 +245,9 @@
 </head>
 <body>
 
+  <!-- Burbujas Aero flotantes -->
+  <div class="burbujas" id="contenedor-burbujas"></div>
+
   <header>
     <img src="image.png" class="avatar-perfil" alt="Perfil Tobiascrea">
     <div class="logo">TOBIASCREA</div>
@@ -179,8 +256,16 @@
   <div class="contenedor">
     <div id="zona-juego">
       <h2 id="titulo-juego-activo">Juego</h2>
-      <button class="btn-cerrar" onclick="cerrarJuego()">✖ Cerrar juego</button><br>
+      <div class="botones-juego">
+        <button class="btn-aero btn-pantalla" onclick="pantallaCompleta()">⛶ Pantalla completa</button>
+        <button class="btn-aero btn-cerrar" onclick="cerrarJuego()">✖ Cerrar juego</button>
+      </div>
       <iframe id="marco-scratch" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
+
+      <div class="info-juego">
+        <p><span class="etiqueta-info">🎮 Cómo jugar / Descripción:</span> <span id="desc-juego-activo"></span></p>
+        <p><span class="etiqueta-info">⭐ Créditos:</span> <span id="cred-juego-activo"></span></p>
+      </div>
     </div>
 
     <div class="muro-friv" id="muro"></div>
@@ -192,6 +277,20 @@
   </div>
 
   <script>
+    // Genera burbujas Frutiger Aero en el fondo
+    const contBurbujas = document.getElementById("contenedor-burbujas");
+    for (let i = 0; i < 18; i++) {
+      const b = document.createElement("div");
+      b.className = "burbuja";
+      const tam = Math.floor(Math.random() * 65) + 20;
+      b.style.width = tam + "px";
+      b.style.height = tam + "px";
+      b.style.left = Math.floor(Math.random() * 100) + "%";
+      b.style.animationDuration = (Math.floor(Math.random() * 12) + 8) + "s";
+      b.style.animationDelay = (Math.random() * 8) + "s";
+      contBurbujas.appendChild(b);
+    }
+
     // Carga los comentarios de Giscus
     const scriptGiscus = document.createElement("script");
     scriptGiscus.src = "https://giscus." + "app/client.js";
@@ -210,9 +309,56 @@
     scriptGiscus.async = true;
     document.getElementById("contenedor-giscus").appendChild(scriptGiscus);
 
-    // Tus juegos de Scratch
+    // Tus 8 juegos seleccionados con descripción y créditos
     const misJuegos = [
-      { id: "1043431630", nombre: "gato caza ratones 1.0" }
+      {
+        id: "1390081795",
+        nombre: "WINDOWS XP alpha",
+        descripcion: "Es un simulador de Windows XP, no afecta a tu PC.",
+        creditos: "Creado por Tobiascrea."
+      },
+      {
+        id: "1284976922",
+        nombre: "EAT THE MARIO",
+        descripcion: "Usa tu dedo para cortar la cuerda y alimentar a Mario. 2026 Tobiascrea.",
+        creditos: "Este juego fue creado por Zepto Lab y fue porteado por alguien que no recuerdo, lo siento."
+      },
+      {
+        id: "1192886962",
+        nombre: "Super Mario Bros New textures.",
+        descripcion: "¡Bienvenidos a Super Mario Bros New Textures! (Solo nivel 1-1).",
+        creditos: "Créditos a Will_Wam por el proyecto original Super Mario Bros.."
+      },
+      {
+        id: "1190886836",
+        nombre: "Kirby Super Star Ultra.",
+        descripcion: "Presiona Z para empezar. Usa las flechas para controlar a Kirby.",
+        creditos: "Créditos a SuperLuigi13 por el proyecto original Kirby Super Star Ultra."
+      },
+      {
+        id: "1186100099",
+        nombre: "Geometry Dash Tobiascrea version",
+        descripcion: "Hace click o toca espacio o toca flecha arriba, para saltar.",
+        creditos: "Créditos a griffpatch por el proyecto original Geometry Dash v1.5."
+      },
+      {
+        id: "1178819477",
+        nombre: "New Super Mario Bros Wii of Tobiascrea Beta (DEMO)",
+        descripcion: "Salto arriba, mover izquierda, derecha, agachar abajo. (Es una demo).",
+        creditos: "Creado por Tobiascrea (usé artes de otras personas)."
+      },
+      {
+        id: "1058048186",
+        nombre: "FLAPPY BIRD",
+        descripcion: "Hace clik para que el pajarito salte.",
+        creditos: "Creado por Tobiascrea (lo hice en mi ordenador)."
+      },
+      {
+        id: "1043431630",
+        nombre: "gato caza ratones 1.0",
+        descripcion: "Atrapá todos los ratones con el gato.",
+        creditos: "Creado por Tobiascrea."
+      }
     ];
 
     const muro = document.getElementById("muro");
@@ -220,22 +366,30 @@
     misJuegos.forEach(juego => {
       const tarjeta = document.createElement("div");
       tarjeta.className = "cuadro-juego";
-      tarjeta.onclick = () => abrirJuego(juego.id, juego.nombre);
+      tarjeta.onclick = () => abrirJuego(juego);
 
       const urlImagen = "https://uploads.scratch." + "mit.edu/get_image/project/" + juego.id + "_282x210.png";
-      tarjeta.innerHTML = `
-        <img src="${urlImagen}" alt="${juego.nombre}">
-        <div class="nombre-hover">${juego.nombre}</div>
-      `;
+      tarjeta.innerHTML = `<img src="${urlImagen}" alt="${juego.nombre}"><div class="nombre-hover">${juego.nombre}</div>`;
       muro.appendChild(tarjeta);
     });
 
-    function abrirJuego(id, nombre) {
-      const urlJuego = "https://scratch." + "mit.edu/projects/" + id + "/embed";
-      document.getElementById("titulo-juego-activo").textContent = nombre;
+    function abrirJuego(juego) {
+      const urlJuego = "https://scratch." + "mit.edu/projects/" + juego.id + "/embed";
+      document.getElementById("titulo-juego-activo").textContent = juego.nombre;
+      document.getElementById("desc-juego-activo").textContent = juego.descripcion;
+      document.getElementById("cred-juego-activo").textContent = juego.creditos;
       document.getElementById("marco-scratch").src = urlJuego;
       document.getElementById("zona-juego").style.display = "block";
       window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function pantallaCompleta() {
+      const marco = document.getElementById("marco-scratch");
+      if (marco.requestFullscreen) {
+        marco.requestFullscreen();
+      } else if (marco.webkitRequestFullscreen) {
+        marco.webkitRequestFullscreen();
+      }
     }
 
     function cerrarJuego() {
