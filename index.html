@@ -33,8 +33,6 @@
     .ruleta-wrap { position: relative; width: 240px; height: 240px; }
     .flecha-ruleta { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); font-size: 28px; z-index: 4; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.8)); }
     #canvas-ruleta { width: 240px; height: 240px; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 6px 20px rgba(0,0,0,0.7); transition: transform 4s cubic-bezier(0.15, 0.85, 0.2, 1); }
-    .controles-ruleta { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; width: 100%; }
-    .input-ruleta { flex: 1; min-width: 190px; padding: 9px 14px; border-radius: 18px; border: 2px solid #ffffff; font-size: 14px; outline: none; }
     #resultado-ruleta { font-size: 19px; font-weight: 900; color: #b8ff3b; text-shadow: 0 2px 5px rgba(0,0,0,0.8); min-height: 26px; }
     #zona-juego { display: none; margin: 0 auto 28px auto; max-width: 680px; background: linear-gradient(180deg, rgba(255,255,255,0.45), rgba(0,40,100,0.82)); border: 3px solid rgba(255,255,255,0.9); border-radius: 26px; padding: 20px; text-align: center; box-shadow: 0 12px 35px rgba(0,0,0,0.65), inset 0 2px 12px rgba(255,255,255,0.8); backdrop-filter: blur(12px); }
     #titulo-juego-activo { margin: 0 0 14px 0; font-size: 25px; text-shadow: 0 2px 5px rgba(0,0,0,0.8); }
@@ -43,7 +41,6 @@
     .btn-aero:hover { filter: brightness(1.15); transform: scale(1.04); }
     .btn-cerrar { background: linear-gradient(180deg, #ff8585 0%, #ff1e1e 50%, #b30000 100%); }
     .btn-pantalla { background: linear-gradient(180deg, #69dbff 0%, #0088ff 50%, #004499 100%); }
-    .btn-verde { background: linear-gradient(180deg, #b8ff3b 0%, #52c41a 50%, #237804 100%); }
     .caja-marco { position: relative; display: inline-block; max-width: 100%; border-radius: 14px; overflow: hidden; border: 3px solid #ffffff; box-shadow: 0 6px 20px rgba(0,0,0,0.6); background: #003580; }
     iframe { display: block; max-width: 100%; border: none; }
     iframe:fullscreen, iframe:-webkit-full-screen { width: 100vw !important; height: 100vh !important; }
@@ -88,19 +85,22 @@
   <div class="contenedor">
     <div id="evento-navidad">
       <h2>🎄✨ ¡Evento Festivo de Navidad y Reyes! (20 Dic - 6 Ene) ✨🎁</h2>
-      <p>¡Dejá abajo en los comentarios qué juego querés que cree! Al final del evento giramos la ruleta y elegimos al azar a una persona ganadora.</p>
+      <p>¡Dejá abajo en los comentarios qué juego querés que cree! El <b>6 de enero</b> la ruleta gira sola y elige al ganador.</p>
+      <div style="background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.5); border-radius:14px; padding:10px 14px; margin:0 auto 14px auto; max-width:560px; font-size:13px; text-align:left; line-height:1.45;">
+        📜 <b>Reglas para participar:</b><br>
+        1. Tenés que tener <b>cuenta de GitHub</b> para comentar y participar.<br>
+        2. No se permiten <b>nombres ofensivos</b>.<br>
+        3. <b>No valen juegos de pelea ni nada malo.</b> Si el ganador pide algo malo, Tobiascrea lo descalifica y pasa al <b>2.º puesto</b> (y si tampoco cumple, al 3.º y así sucesivamente).
+      </div>
       <div class="caja-ruleta">
         <div class="ruleta-wrap">
           <div class="flecha-ruleta">🔻</div>
           <canvas id="canvas-ruleta" width="240" height="240"></canvas>
         </div>
-        <div class="controles-ruleta">
-          <input type="text" id="input-participante" class="input-ruleta" placeholder="Escribí un nombre y tocá Agregar...">
-          <button class="btn-aero btn-pantalla" onclick="agregarParticipante()">➕ Agregar</button>
-          <button class="btn-aero btn-verde" onclick="girarRuleta()">🎡 ¡Girar Ruleta!</button>
-          <button class="btn-aero btn-cerrar" onclick="limpiarRuleta()">🗑️ Limpiar</button>
-        </div>
+        <div id="estado-sorteo" style="font-size:15px; color:#ffe066; font-weight:bold;"></div>
         <div id="resultado-ruleta"></div>
+        <div id="suplentes-ruleta" style="font-size:13px; color:#d9f7ff;"></div>
+        <button class="btn-aero btn-pantalla" id="btn-notif" onclick="activarNotificaciones()">🔔 Recibir notificaciones del sorteo</button>
       </div>
     </div>
     <div id="zona-juego">
@@ -155,7 +155,11 @@
     actualizarEdadWeb();
 
     const ahora = new Date();
-    const esNavidad = (ahora.getMonth() === 11 && ahora.getDate() >= 20) || (ahora.getMonth() === 0 && ahora.getDate() <= 6);
+    const mes = ahora.getMonth();
+    const dia = ahora.getDate();
+    const esNavidad = (mes === 11 && dia >= 20) || (mes === 0 && dia <= 6);
+    const esDiaFinal = (mes === 0 && dia === 6);
+
     const contBurbujas = document.getElementById("contenedor-burbujas");
     for (let i = 0; i < 16; i++) {
       const b = document.createElement("div"); b.className = "burbuja";
@@ -164,20 +168,10 @@
       b.style.animationDuration = (Math.floor(Math.random() * 12) + 8) + "s"; b.style.animationDelay = (Math.random() * 8) + "s";
       contBurbujas.appendChild(b);
     }
-    if (esNavidad) {
-      document.getElementById("evento-navidad").style.display = "block";
-      document.getElementById("logo-principal").textContent = "🎅 TOBIASCREA 🎄";
-      for (let i = 0; i < 25; i++) {
-        const c = document.createElement("div"); c.className = "copo"; c.textContent = "❄";
-        c.style.fontSize = (Math.floor(Math.random() * 16) + 12) + "px"; c.style.left = Math.floor(Math.random() * 100) + "%";
-        c.style.animationDuration = (Math.floor(Math.random() * 8) + 6) + "s"; c.style.animationDelay = (Math.random() * 6) + "s";
-        contBurbujas.appendChild(c);
-      }
-    }
 
-    let participantes = ["Ejemplo 1", "Ejemplo 2", "Ejemplo 3"];
-    let anguloActual = 0;
+    const participantes = ["Participante 1", "Participante 2", "Participante 3"];
     const coloresRuleta = ["#ff4757", "#1e90ff", "#2ed573", "#ffa502", "#a55eea", "#00d2d3"];
+
     function dibujarRuleta() {
       const canvas = document.getElementById("canvas-ruleta");
       const ctx = canvas.getContext("2d");
@@ -191,28 +185,58 @@
         ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.stroke();
         ctx.save(); ctx.translate(120, 120); ctx.rotate(ang + arco / 2);
         ctx.textAlign = "right"; ctx.fillStyle = "#ffffff"; ctx.font = "bold 13px Arial";
-        ctx.fillText((participantes[i] || "Vacío").slice(0, 14), 105, 5); ctx.restore();
+        ctx.fillText(participantes[i].slice(0, 14), 105, 5); ctx.restore();
       }
     }
     dibujarRuleta();
-    function agregarParticipante() {
-      const inp = document.getElementById("input-participante");
-      const nombre = inp.value.trim();
-      if (!nombre) return;
-      if (participantes[0] === "Ejemplo 1") participantes = [];
-      participantes.push(nombre); inp.value = ""; dibujarRuleta();
+
+    function activarNotificaciones() {
+      localStorage.setItem("tobiascrea_notif", "1");
+      document.getElementById("btn-notif").textContent = "✅ ¡Notificaciones activadas!";
+      if ("Notification" in window && Notification.permission !== "granted") {
+        Notification.requestPermission().then(p => {
+          if (p === "granted") {
+            new Notification("🎄 TobiasCrea Juegos", { body: "¡Te avisaremos cuando se gire la ruleta del 6 de enero!", icon: "image.png" });
+          }
+        });
+      }
     }
-    function limpiarRuleta() { participantes = []; document.getElementById("resultado-ruleta").textContent = ""; dibujarRuleta(); }
-    function girarRuleta() {
-      if (participantes.length < 2) { document.getElementById("resultado-ruleta").textContent = "Agregá al menos 2 participantes."; return; }
-      anguloActual += (Math.floor(Math.random() * 5) + 5) * 360 + Math.floor(Math.random() * 360);
-      document.getElementById("canvas-ruleta").style.transform = `rotate(${anguloActual}deg)`;
-      document.getElementById("resultado-ruleta").textContent = "🎲 Girando...";
-      setTimeout(() => {
-        const gradosFinales = (360 - (anguloActual % 360) + 270) % 360;
-        const idx = Math.floor(gradosFinales / (360 / participantes.length)) % participantes.length;
-        document.getElementById("resultado-ruleta").textContent = "🎉 ¡Ganador/a: " + participantes[idx] + "! 🎉";
-      }, 4100);
+    if (localStorage.getItem("tobiascrea_notif") === "1") {
+      document.getElementById("btn-notif").textContent = "✅ ¡Notificaciones activadas!";
+    }
+    if (esNavidad) {
+      document.getElementById("evento-navidad").style.display = "block";
+      document.getElementById("logo-principal").textContent = "🎅 TOBIASCREA 🎄";
+      for (let i = 0; i < 25; i++) {
+        const c = document.createElement("div"); c.className = "copo"; c.textContent = "❄";
+        c.style.fontSize = (Math.floor(Math.random() * 16) + 12) + "px"; c.style.left = Math.floor(Math.random() * 100) + "%";
+        c.style.animationDuration = (Math.floor(Math.random() * 8) + 6) + "s"; c.style.animationDelay = (Math.random() * 6) + "s";
+        contBurbujas.appendChild(c);
+      }
+      if (esDiaFinal) {
+        const total = participantes.length;
+        const indiceGanador = (ahora.getFullYear() * 7 + 3) % total;
+        const gradoPorSector = 360 / total;
+        const anguloObjetivo = 360 * 6 + (270 - (indiceGanador * gradoPorSector + gradoPorSector / 2) + 360) % 360;
+        document.getElementById("estado-sorteo").textContent = "🎊 ¡Hoy 6 de enero finalizó el evento! Girando ruleta...";
+        setTimeout(() => { document.getElementById("canvas-ruleta").style.transform = `rotate(${anguloObjetivo}deg)`; }, 600);
+        setTimeout(() => {
+          const ganador = participantes[indiceGanador];
+          const segundo = participantes[(indiceGanador + 1) % total];
+          const tercero = participantes[(indiceGanador + 2) % total];
+          document.getElementById("estado-sorteo").textContent = "🏆 ¡Sorteo finalizado!";
+          document.getElementById("resultado-ruleta").textContent = "🎉 1.º Puesto: " + ganador + " 🎉";
+          if (total > 1) { document.getElementById("suplentes-ruleta").textContent = `Suplentes por si no cumple las reglas: 2.º ${segundo}` + (total > 2 ? ` | 3.º ${tercero}` : ""); }
+          if (localStorage.getItem("tobiascrea_notif") === "1" && "Notification" in window && Notification.permission === "granted") {
+            new Notification("🎉 ¡Ya hay ganador en TobiasCrea!", { body: "1.º Puesto: " + ganador, icon: "image.png" });
+          }
+        }, 4700);
+      } else {
+        const anioReyes = mes === 11 ? ahora.getFullYear() + 1 : ahora.getFullYear();
+        const fechaReyes = new Date(anioReyes, 0, 6, 0, 0, 0);
+        const diffHoras = Math.max(1, Math.ceil((fechaReyes - ahora) / (1000 * 60 * 60)));
+        document.getElementById("estado-sorteo").textContent = `⏳ La ruleta gira sola en: ${Math.floor(diffHoras / 24)} días y ${diffHoras % 24} horas`;
+      }
     }
 
     const scriptGiscus = document.createElement("script");
