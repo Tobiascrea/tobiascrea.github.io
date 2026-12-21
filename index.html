@@ -6,7 +6,7 @@
   <title>TobiasCrea Juegos - Portal Frutiger Aero</title>
   <meta name="description" content="Jugá gratis a los juegos de Scratch de TobiasCrea: Windows XP alpha, Eat The Mario, Super Mario Bros, Kirby, Geometry Dash, Flappy Bird y más.">
   <meta name="keywords" content="Tobiascrea, TobiasCrea juegos, juegos Scratch, Frutiger Aero, Friv">
-  <link rel="icon" type="image/png" href="image.png">
+  <link rel="icon" type="image/png" href="costume2.png">
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif; background: radial-gradient(circle at 50% 15%, #5ce1ff 0%, #0088ff 45%, #003580 100%); background-attachment: fixed; color: white; min-height: 100vh; overflow-x: hidden; }
@@ -17,7 +17,7 @@
     @keyframes nevar { 0% { transform: translateY(0) rotate(0deg); opacity: 0; } 15% { opacity: 0.9; } 85% { opacity: 0.9; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
     header, .contenedor, footer { position: relative; z-index: 1; }
     header { background: linear-gradient(180deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.2) 50%, rgba(0,110,220,0.4) 51%, rgba(0,170,255,0.5) 100%); border-bottom: 2px solid rgba(255,255,255,0.8); box-shadow: 0 4px 15px rgba(0,20,60,0.5); padding: 14px 20px; display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; backdrop-filter: blur(8px); }
-    .avatar-perfil { width: 96px; height: 96px; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 6px 18px rgba(0,0,0,0.6), inset 0 2px 8px rgba(255,255,255,0.9); object-fit: cover; background: #0000ff; }
+    .avatar-perfil { width: 96px; height: 96px; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 6px 18px rgba(0,0,0,0.6), inset 0 2px 8px rgba(255,255,255,0.9); object-fit: cover; background: #1e3cff; }
     .logo { display: inline-block; font-size: 34px; font-weight: 900; letter-spacing: 1px; color: #ffffff; text-shadow: 0 2px 0 #004499, 0 4px 10px rgba(0,0,0,0.5); background: linear-gradient(180deg, #b8ff3b 0%, #52c41a 50%, #237804 100%); padding: 8px 26px; border-radius: 35px; border: 3px solid #ffffff; box-shadow: inset 0 3px 6px rgba(255,255,255,0.8), 0 4px 10px rgba(0,0,0,0.4); }
     .botones-sociales { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
     .btn-social { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #ffffff; font-size: 16px; font-weight: 900; text-shadow: 0 2px 3px rgba(0,0,0,0.6); padding: 9px 18px; border-radius: 30px; border: 3px solid #ffffff; box-shadow: inset 0 3px 6px rgba(255,255,255,0.8), 0 4px 12px rgba(0,0,0,0.45); transition: transform 0.18s, filter 0.18s; }
@@ -46,7 +46,7 @@
     iframe:fullscreen, iframe:-webkit-full-screen { width: 100vw !important; height: 100vh !important; }
     #pantalla-carga { position: absolute; inset: 0; background: radial-gradient(circle at 50% 25%, #6ce5ff 0%, #0077ee 55%, #002b75 100%); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; z-index: 5; transition: opacity 0.4s ease; }
     .logo-carga-wrap { display: flex; align-items: center; gap: 10px; }
-    .logo-carga-wrap img { width: 54px; height: 54px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.5); }
+    .logo-carga-wrap img { width: 54px; height: 54px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.5); object-fit: cover; }
     .logo-carga-texto { font-size: 22px; font-weight: 900; color: #fff; text-shadow: 0 2px 0 #004499; background: linear-gradient(180deg, #b8ff3b 0%, #52c41a 50%, #237804 100%); padding: 5px 18px; border-radius: 25px; border: 2px solid #fff; box-shadow: inset 0 2px 5px rgba(255,255,255,0.8), 0 3px 8px rgba(0,0,0,0.4); }
     .texto-cargando { font-size: 16px; font-weight: bold; text-shadow: 0 2px 4px rgba(0,0,0,0.7); }
     .barra-aero-fondo { width: 250px; height: 22px; background: rgba(0, 20, 60, 0.7); border: 2px solid #ffffff; border-radius: 12px; padding: 2px; box-shadow: inset 0 2px 6px rgba(0,0,0,0.7), 0 3px 8px rgba(0,0,0,0.4); overflow: hidden; }
@@ -64,22 +64,22 @@
     .caja-comentarios { background: rgba(0,30,80,0.65); border: 2px solid rgba(255,255,255,0.7); border-radius: 22px; padding: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.4); backdrop-filter: blur(8px); margin-bottom: 25px; }
     .caja-comentarios h3 { margin-top: 0; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.6); }
     footer { text-align: center; padding: 14px; background: rgba(0, 20, 60, 0.7); border-top: 2px solid rgba(255,255,255,0.6); font-size: 15px; font-weight: bold; text-shadow: 0 1px 3px rgba(0,0,0,0.7); }
+    /* Mascota Gorrita Flotante Interactiva */
+    .mascota-zona { position: fixed; bottom: 16px; right: 16px; z-index: 20; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+    .globo-mascota { background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(215,245,255,0.92)); color: #002b66; border: 3px solid #0088ff; border-radius: 18px; padding: 10px 14px; font-size: 13px; font-weight: bold; max-width: 225px; box-shadow: 0 6px 18px rgba(0,0,0,0.45); text-align: center; }
+    .mascota-img { width: 105px; height: auto; cursor: pointer; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.55)); animation: flotarGorrita 2.6s ease-in-out infinite; transition: transform 0.2s; }
+    .mascota-img:hover { transform: scale(1.12) rotate(-6deg); }
+    @keyframes flotarGorrita { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
   </style>
 </head>
 <body>
   <div class="burbujas" id="contenedor-burbujas"></div>
   <header>
-    <img src="image.png" class="avatar-perfil" alt="Perfil Tobiascrea">
+    <img src="costume2.png" class="avatar-perfil" alt="Logo Tobiascrea">
     <div class="logo" id="logo-principal">TOBIASCREA</div>
     <div class="botones-sociales">
-      <a id="link-scratch" class="btn-social btn-scratch" target="_blank" rel="noopener">
-        <img id="ico-scratch" class="icono-social" alt="Scratch">
-        Seguime en Scratch
-      </a>
-      <a id="link-github" class="btn-social btn-github" target="_blank" rel="noopener">
-        <img id="ico-github" class="icono-social" alt="GitHub">
-        Seguime en GitHub
-      </a>
+      <a id="link-scratch" class="btn-social btn-scratch" target="_blank" rel="noopener"><img id="ico-scratch" class="icono-social" alt="Scratch">Seguime en Scratch</a>
+      <a id="link-github" class="btn-social btn-github" target="_blank" rel="noopener"><img id="ico-github" class="icono-social" alt="GitHub">Seguime en GitHub</a>
     </div>
   </header>
   <div class="contenedor">
@@ -87,16 +87,10 @@
       <h2>🎄✨ ¡Evento Festivo de Navidad y Reyes! (20 Dic - 6 Ene) ✨🎁</h2>
       <p>¡Dejá abajo en los comentarios qué juego querés que cree! El <b>6 de enero</b> la ruleta gira sola y elige al ganador.</p>
       <div style="background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.5); border-radius:14px; padding:10px 14px; margin:0 auto 14px auto; max-width:560px; font-size:13px; text-align:left; line-height:1.45;">
-        📜 <b>Reglas obligatorias:</b><br>
-        1. Tenés que tener <b>cuenta de GitHub</b> para comentar y participar.<br>
-        2. <b>Prohibido malas palabras, insultos, nombres ofensivos y GIFs o imágenes</b> en los comentarios (se borran y descalifican al instante).<br>
-        3. <b>No valen juegos de pelea ni nada malo.</b> Si el ganador pide algo malo, Tobiascrea lo descalifica y pasa al <b>2.º puesto</b> (y así sucesivamente).
+        📜 <b>Reglas obligatorias:</b><br>1. Tenés que tener <b>cuenta de GitHub</b> para comentar.<br>2. <b>Prohibido malas palabras, insultos, nombres ofensivos y GIFs.</b><br>3. <b>No valen juegos de pelea ni nada malo.</b> Si no cumple, pasa al <b>2.º puesto</b>.
       </div>
       <div class="caja-ruleta">
-        <div class="ruleta-wrap">
-          <div class="flecha-ruleta">🔻</div>
-          <canvas id="canvas-ruleta" width="240" height="240"></canvas>
-        </div>
+        <div class="ruleta-wrap"><div class="flecha-ruleta">🔻</div><canvas id="canvas-ruleta" width="240" height="240"></canvas></div>
         <div id="estado-sorteo" style="font-size:15px; color:#ffe066; font-weight:bold;"></div>
         <div id="resultado-ruleta"></div>
         <div id="suplentes-ruleta" style="font-size:13px; color:#d9f7ff;"></div>
@@ -111,14 +105,9 @@
       </div>
       <div class="caja-marco">
         <div id="pantalla-carga">
-          <div class="logo-carga-wrap">
-            <img src="image.png" alt="Logo">
-            <div class="logo-carga-texto">TOBIASCREA</div>
-          </div>
+          <div class="logo-carga-wrap"><img src="costume2.png" alt="Logo"><div class="logo-carga-texto">TOBIASCREA</div></div>
           <div class="texto-cargando">Cargando juego...</div>
-          <div class="barra-aero-fondo">
-            <div class="barra-aero-relleno" id="barra-carga"></div>
-          </div>
+          <div class="barra-aero-fondo"><div class="barra-aero-relleno" id="barra-carga"></div></div>
         </div>
         <iframe id="marco-scratch" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
       </div>
@@ -133,42 +122,48 @@
       <div id="contenedor-giscus"></div>
     </div>
   </div>
-  <footer>
-    🌐 Esta página lleva en línea: <span id="contador-edad" style="color:#b8ff3b;"></span>
-  </footer>
+  <div class="mascota-zona">
+    <div class="globo-mascota" id="texto-mascota">¡Hola! Soy la Gorrita de TobiasCrea 🧢 ¡Tocame para darte consejos!</div>
+    <img src="costume1.png" class="img-mascota" id="img-mascota" alt="Mascota" onclick="hablarMascota()">
+  </div>
+  <footer>🌐 Esta página lleva en línea: <span id="contador-edad" style="color:#b8ff3b;"></span></footer>
   <script>
     document.getElementById("link-scratch").href = "https://scratch." + "mit.edu/users/Tobiascrea/";
     document.getElementById("ico-scratch").src = "https://scratch." + "mit.edu/favicon.ico";
     document.getElementById("link-github").href = "https://github." + "com/Tobiascrea";
     document.getElementById("ico-github").src = "https://github." + "com/fluidicon.png";
 
-    function limpiarTextoOfensivo(texto) {
-      const prohibidas = ["tonto", "idiota", "estupido", "puto", "puta", "mierda", "boludo", "pelotudo", "forro", "caca", "culo", "pito", "pene", "vagina", "porno", "sex", "fuck", "shit", "bitch", "ass", "dick", ".gif", "giphy", "tenor"];
-      let limpio = texto;
-      prohibidas.forEach(p => {
-        const reg = new RegExp(p, "gi");
-        limpio = limpio.replace(reg, "***");
-      });
-      return limpio;
+    const frasesMascota = [
+      "¡Tocá cualquier juego del muro azul para jugar gratis! 🎮",
+      "¡No te olvides de participar en el sorteo antes del 6 de enero! 🎄",
+      "¡Probá el botón de Pantalla Completa para jugar bien grande! ⛶",
+      "¡Seguime en Scratch y GitHub usando los botones de arriba! ⭐",
+      "¡Windows XP alpha es un simulador seguro, no afecta tu PC! 💻",
+      "¡Recordá dejar tu comentario sin malas palabras ni GIFs! 💬"
+    ];
+    let indiceFrase = 0;
+    function hablarMascota() {
+      const img = document.getElementById("img-mascota");
+      const globo = document.getElementById("texto-mascota");
+      img.classList.remove("salto-mascota");
+      void img.offsetWidth;
+      img.classList.add("salto-mascota");
+      globo.textContent = frasesMascota[indiceFrase];
+      indiceFrase = (indiceFrase + 1) % frasesMascota.length;
     }
+
     function actualizarEdadWeb() {
-      const inicio = new Date(2026, 11, 19);
-      const hoy = new Date();
-      let anios = hoy.getFullYear() - inicio.getFullYear();
-      let meses = hoy.getMonth() - inicio.getMonth();
-      let dias = hoy.getDate() - inicio.getDate();
-      if (dias < 0) { meses--; dias += new Date(hoy.getFullYear(), hoy.getMonth(), 0).getDate(); }
-      if (meses < 0) { anios--; meses += 12; }
-      document.getElementById("contador-edad").textContent = `${anios} años, ${meses} meses y ${dias} días`;
+      const inicio = new Date(2026, 11, 19), hoy = new Date();
+      let a = hoy.getFullYear() - inicio.getFullYear(), m = hoy.getMonth() - inicio.getMonth(), d = hoy.getDate() - inicio.getDate();
+      if (d < 0) { m--; d += new Date(hoy.getFullYear(), hoy.getMonth(), 0).getDate(); }
+      if (m < 0) { a--; m += 12; }
+      document.getElementById("contador-edad").textContent = `${a} años, ${m} meses y ${d} días`;
     }
     actualizarEdadWeb();
 
-    const ahora = new Date();
-    const mes = ahora.getMonth();
-    const dia = ahora.getDate();
+    const ahora = new Date(), mes = ahora.getMonth(), dia = ahora.getDate();
     const esNavidad = (mes === 11 && dia >= 20) || (mes === 0 && dia <= 6);
     const esDiaFinal = (mes === 0 && dia === 6);
-
     const contBurbujas = document.getElementById("contenedor-burbujas");
     for (let i = 0; i < 16; i++) {
       const b = document.createElement("div"); b.className = "burbuja";
@@ -178,23 +173,19 @@
       contBurbujas.appendChild(b);
     }
 
-    const participantesCrudos = ["Participante 1", "Participante 2", "Participante 3"];
-    const participantes = participantesCrudos.map(n => limpiarTextoOfensivo(n));
+    const participantes = ["Participante 1", "Participante 2", "Participante 3"];
     const coloresRuleta = ["#ff4757", "#1e90ff", "#2ed573", "#ffa502", "#a55eea", "#00d2d3"];
-
     function dibujarRuleta() {
-      const canvas = document.getElementById("canvas-ruleta");
-      const ctx = canvas.getContext("2d");
-      const total = participantes.length || 1;
-      const arco = (2 * Math.PI) / total;
+      const ctx = document.getElementById("canvas-ruleta").getContext("2d");
+      const total = participantes.length || 1, arco = (2 * Math.PI) / total;
       ctx.clearRect(0, 0, 240, 240);
       for (let i = 0; i < total; i++) {
         const ang = i * arco;
         ctx.beginPath(); ctx.moveTo(120, 120); ctx.arc(120, 120, 118, ang, ang + arco);
         ctx.fillStyle = coloresRuleta[i % coloresRuleta.length]; ctx.fill();
-        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2; ctx.stroke();
+        ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
         ctx.save(); ctx.translate(120, 120); ctx.rotate(ang + arco / 2);
-        ctx.textAlign = "right"; ctx.fillStyle = "#ffffff"; ctx.font = "bold 13px Arial";
+        ctx.textAlign = "right"; ctx.fillStyle = "#fff"; ctx.font = "bold 13px Arial";
         ctx.fillText(participantes[i].slice(0, 14), 105, 5); ctx.restore();
       }
     }
@@ -203,17 +194,10 @@
     function activarNotificaciones() {
       localStorage.setItem("tobiascrea_notif", "1");
       document.getElementById("btn-notif").textContent = "✅ ¡Notificaciones activadas!";
-      if ("Notification" in window && Notification.permission !== "granted") {
-        Notification.requestPermission().then(p => {
-          if (p === "granted") {
-            new Notification("🎄 TobiasCrea Juegos", { body: "¡Te avisaremos cuando se gire la ruleta del 6 de enero!", icon: "image.png" });
-          }
-        });
-      }
+      if ("Notification" in window && Notification.permission !== "granted") Notification.requestPermission();
     }
-    if (localStorage.getItem("tobiascrea_notif") === "1") {
-      document.getElementById("btn-notif").textContent = "✅ ¡Notificaciones activadas!";
-    }
+    if (localStorage.getItem("tobiascrea_notif") === "1") document.getElementById("btn-notif").textContent = "✅ ¡Notificaciones activadas!";
+
     if (esNavidad) {
       document.getElementById("evento-navidad").style.display = "block";
       document.getElementById("logo-principal").textContent = "🎅 TOBIASCREA 🎄";
@@ -224,47 +208,38 @@
         contBurbujas.appendChild(c);
       }
       if (esDiaFinal) {
-        const total = participantes.length;
-        const indiceGanador = (ahora.getFullYear() * 7 + 3) % total;
-        const gradoPorSector = 360 / total;
-        const anguloObjetivo = 360 * 6 + (270 - (indiceGanador * gradoPorSector + gradoPorSector / 2) + 360) % 360;
+        const total = participantes.length, idx = (ahora.getFullYear() * 7 + 3) % total, g = 360 / total;
+        const angObj = 360 * 6 + (270 - (idx * g + g / 2) + 360) % 360;
         document.getElementById("estado-sorteo").textContent = "🎊 ¡Hoy 6 de enero finalizó el evento! Girando ruleta...";
-        setTimeout(() => { document.getElementById("canvas-ruleta").style.transform = `rotate(${anguloObjetivo}deg)`; }, 600);
+        setTimeout(() => { document.getElementById("canvas-ruleta").style.transform = `rotate(${angObj}deg)`; }, 600);
         setTimeout(() => {
-          const ganador = participantes[indiceGanador];
-          const segundo = participantes[(indiceGanador + 1) % total];
-          const tercero = participantes[(indiceGanador + 2) % total];
           document.getElementById("estado-sorteo").textContent = "🏆 ¡Sorteo finalizado!";
-          document.getElementById("resultado-ruleta").textContent = "🎉 1.º Puesto: " + ganador + " 🎉";
-          if (total > 1) { document.getElementById("suplentes-ruleta").textContent = `Suplentes por si no cumple las reglas: 2.º ${segundo}` + (total > 2 ? ` | 3.º ${tercero}` : ""); }
-          if (localStorage.getItem("tobiascrea_notif") === "1" && "Notification" in window && Notification.permission === "granted") {
-            new Notification("🎉 ¡Ya hay ganador en TobiasCrea!", { body: "1.º Puesto: " + ganador, icon: "image.png" });
-          }
+          document.getElementById("resultado-ruleta").textContent = "🎉 1.º Puesto: " + participantes[idx] + " 🎉";
+          if (total > 1) document.getElementById("suplentes-ruleta").textContent = `Suplentes: 2.º ${participantes[(idx + 1) % total]}` + (total > 2 ? ` | 3.º ${participantes[(idx + 2) % total]}` : "");
         }, 4700);
       } else {
         const anioReyes = mes === 11 ? ahora.getFullYear() + 1 : ahora.getFullYear();
-        const fechaReyes = new Date(anioReyes, 0, 6, 0, 0, 0);
-        const diffHoras = Math.max(1, Math.ceil((fechaReyes - ahora) / (1000 * 60 * 60)));
+        const diffHoras = Math.max(1, Math.ceil((new Date(anioReyes, 0, 6) - ahora) / 3600000));
         document.getElementById("estado-sorteo").textContent = `⏳ La ruleta gira sola en: ${Math.floor(diffHoras / 24)} días y ${diffHoras % 24} horas`;
       }
     }
 
-    const scriptGiscus = document.createElement("script");
-    scriptGiscus.src = "https://giscus." + "app/client.js";
-    scriptGiscus.setAttribute("data-repo", "Tobiascrea/tobiascrea.github.io");
-    scriptGiscus.setAttribute("data-repo-id", "R_kgDOWaM-4w");
-    scriptGiscus.setAttribute("data-category", "General");
-    scriptGiscus.setAttribute("data-category-id", "DIC_kwDOWaM-484DN8WG");
-    scriptGiscus.setAttribute("data-mapping", "pathname");
-    scriptGiscus.setAttribute("data-strict", "0");
-    scriptGiscus.setAttribute("data-reactions-enabled", "1");
-    scriptGiscus.setAttribute("data-emit-metadata", "0");
-    scriptGiscus.setAttribute("data-input-position", "top");
-    scriptGiscus.setAttribute("data-theme", "transparent_dark");
-    scriptGiscus.setAttribute("data-lang", "es");
-    scriptGiscus.setAttribute("crossorigin", "anonymous");
-    scriptGiscus.async = true;
-    document.getElementById("contenedor-giscus").appendChild(scriptGiscus);
+    const sg = document.createElement("script");
+    sg.src = "https://giscus." + "app/client.js";
+    sg.setAttribute("data-repo", "Tobiascrea/tobiascrea.github.io");
+    sg.setAttribute("data-repo-id", "R_kgDOWaM-4w");
+    sg.setAttribute("data-category", "General");
+    sg.setAttribute("data-category-id", "DIC_kwDOWaM-484DN8WG");
+    sg.setAttribute("data-mapping", "pathname");
+    sg.setAttribute("data-strict", "0");
+    sg.setAttribute("data-reactions-enabled", "1");
+    sg.setAttribute("data-emit-metadata", "0");
+    sg.setAttribute("data-input-position", "top");
+    sg.setAttribute("data-theme", "transparent_dark");
+    sg.setAttribute("data-lang", "es");
+    sg.setAttribute("crossorigin", "anonymous");
+    sg.async = true;
+    document.getElementById("contenedor-giscus").appendChild(sg);
 
     const misJuegos = [
       { id: "1390081795", nombre: "WINDOWS XP alpha", descripcion: "Es un simulador de Windows XP, no afecta a tu PC.", creditos: "Creado por Tobiascrea." },
@@ -278,32 +253,37 @@
     ];
 
     const muro = document.getElementById("muro");
-    misJuegos.forEach(juego => {
-      const tarjeta = document.createElement("div"); tarjeta.className = "cuadro-juego";
-      tarjeta.onclick = () => abrirJuego(juego);
-      const urlImagen = "https://uploads.scratch." + "mit.edu/get_image/project/" + juego.id + "_282x210.png";
-      tarjeta.innerHTML = `<img src="${urlImagen}" alt="${juego.nombre}"><div class="nombre-hover">${juego.nombre}</div>`;
-      muro.appendChild(tarjeta);
+    misJuegos.forEach(j => {
+      const t = document.createElement("div"); t.className = "cuadro-juego";
+      t.onclick = () => abrirJuego(j);
+      t.innerHTML = `<img src="https://uploads.scratch.` + `mit.edu/get_image/project/${j.id}_282x210.png" alt="${j.nombre}"><div class="nombre-hover">${j.nombre}</div>`;
+      muro.appendChild(t);
     });
 
     let intervaloCarga;
-    function abrirJuego(juego) {
-      const pantalla = document.getElementById("pantalla-carga");
-      const barra = document.getElementById("barra-carga");
-      const marco = document.getElementById("marco-scratch");
-      clearInterval(intervaloCarga); pantalla.style.display = "flex"; pantalla.style.opacity = "1"; barra.style.width = "10%";
-      let progreso = 10;
-      intervaloCarga = setInterval(() => { if (progreso < 90) { progreso += Math.floor(Math.random() * 15) + 5; if (progreso > 90) progreso = 90; barra.style.width = progreso + "%"; } }, 250);
-      marco.onload = () => { clearInterval(intervaloCarga); barra.style.width = "100%"; setTimeout(() => { pantalla.style.opacity = "0"; setTimeout(() => { pantalla.style.display = "none"; }, 400); }, 1500); };
-      document.getElementById("titulo-juego-activo").textContent = juego.nombre;
-      document.getElementById("desc-juego-activo").textContent = juego.descripcion;
-      document.getElementById("cred-juego-activo").textContent = juego.creditos;
-      marco.src = "https://turbowarp." + "org/" + juego.id + "/embed?color=%230088ff";
+    function abrirJuego(j) {
+      const p = document.getElementById("pantalla-carga"), b = document.getElementById("barra-carga"), m = document.getElementById("marco-scratch");
+      clearInterval(intervaloCarga); p.style.display = "flex"; p.style.opacity = "1"; b.style.width = "10%";
+      let prog = 10;
+      intervaloCarga = setInterval(() => { if (prog < 90) { prog += Math.floor(Math.random() * 15) + 5; if (prog > 90) prog = 90; b.style.width = prog + "%"; } }, 250);
+      m.onload = () => { clearInterval(intervaloCarga); b.style.width = "100%"; setTimeout(() => { p.style.opacity = "0"; setTimeout(() => { p.style.display = "none"; }, 400); }, 1500); };
+      document.getElementById("titulo-juego-activo").textContent = j.nombre;
+      document.getElementById("desc-juego-activo").textContent = j.descripcion;
+      document.getElementById("cred-juego-activo").textContent = j.creditos;
+      m.src = "https://turbowarp." + "org/" + j.id + "/embed?color=%230088ff";
       document.getElementById("zona-juego").style.display = "block";
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    function pantallaCompleta() { const m = document.getElementById("marco-scratch"); if (m.requestFullscreen) m.requestFullscreen(); else if (m.webkitRequestFullscreen) m.webkitRequestFullscreen(); }
-    function cerrarJuego() { clearInterval(intervaloCarga); document.getElementById("marco-scratch").src = ""; document.getElementById("zona-juego").style.display = "none"; }
+    function pantallaCompleta() {
+      const m = document.getElementById("marco-scratch");
+      if (m.requestFullscreen) m.requestFullscreen();
+      else if (m.webkitRequestFullscreen) m.webkitRequestFullscreen();
+    }
+    function cerrarJuego() {
+      clearInterval(intervaloCarga);
+      document.getElementById("marco-scratch").src = "";
+      document.getElementById("zona-juego").style.display = "none";
+    }
   </script>
 </body>
 </html>
