@@ -6,7 +6,7 @@
   <title>TobiasCrea Juegos - Portal Frutiger Aero</title>
   <meta name="description" content="Jugá gratis a los juegos de Scratch de TobiasCrea: Windows XP alpha, Eat The Mario, Super Mario Bros, Kirby, Geometry Dash, Flappy Bird y más.">
   <meta name="keywords" content="Tobiascrea, TobiasCrea juegos, juegos Scratch, Frutiger Aero, Friv">
-  <link rel="icon" type="image/png" href="Diseño sin título (1).png">
+  <link rel="icon" type="image/png" href="logo.png">
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif; background: radial-gradient(circle at 50% 15%, #5ce1ff 0%, #0088ff 45%, #003580 100%); background-attachment: fixed; color: white; min-height: 100vh; overflow-x: hidden; }
@@ -78,26 +78,26 @@
 <body>
   <div class="burbujas" id="contenedor-burbujas"></div>
   <header>
-    <div class="marco-avatar"><img src="Diseño sin título (1).png" class="avatar-perfil" alt="Logo Tobiascrea"></div>
+    <div class="marco-avatar"><img src="logo.png" class="avatar-perfil" alt="Logo"></div>
     <div class="logo" id="logo-principal">TOBIASCREA</div>
     <div class="botones-sociales">
-      <a id="link-scratch" class="btn-social btn-scratch" target="_blank" rel="noopener"><img id="ico-scratch" class="icono-social" alt="Scratch">Seguime en Scratch</a>
-      <a id="link-github" class="btn-social btn-github" target="_blank" rel="noopener"><img id="ico-github" class="icono-social" alt="GitHub">Seguime en GitHub</a>
+      <a id="link-scratch" class="btn-social btn-scratch" target="_blank"><img id="ico-scratch" class="icono-social">Scratch</a>
+      <a id="link-github" class="btn-social btn-github" target="_blank"><img id="ico-github" class="icono-social">GitHub</a>
     </div>
   </header>
   <div class="contenedor">
     <div id="evento-navidad">
-      <h2>🎄✨ ¡Evento Festivo de Navidad y Reyes! (20 Dic - 6 Ene) ✨🎁</h2>
-      <p>¡Dejá abajo en los comentarios qué juego querés que cree! El <b>6 de enero</b> la ruleta gira sola y elige al ganador.</p>
-      <div style="background:rgba(0,0,0,0.35); border:1px solid rgba(255,255,255,0.5); border-radius:14px; padding:10px 14px; margin:0 auto 14px auto; max-width:560px; font-size:13px; text-align:left; line-height:1.45;">
-        📜 <b>Reglas obligatorias:</b><br>1. Tenés que tener <b>cuenta de GitHub</b> para comentar.<br>2. <b>Prohibido malas palabras, insultos, nombres ofensivos y GIFs.</b><br>3. <b>No valen juegos de pelea ni nada malo.</b> Si no cumple, pasa al <b>2.º puesto</b>.
+      <h2>🎄 ¡Evento Navidad y Reyes! (20 Dic - 6 Ene) 🎁</h2>
+      <p>Dejá tu idea de juego en los comentarios. El <b>6 de enero</b> gira la ruleta sola.</p>
+      <div style="background:rgba(0,0,0,0.35); border:1px solid #fff; border-radius:14px; padding:10px; margin:0 auto 14px; max-width:560px; font-size:13px; text-align:left;">
+        📜 <b>Reglas:</b> 1. Tener cuenta GitHub. 2. Sin malas palabras, insultos, nombres ofensivos ni GIFs. 3. Sin juegos de pelea ni nada malo (pasa al 2.º puesto).
       </div>
       <div class="caja-ruleta">
         <div class="ruleta-wrap"><div class="flecha-ruleta">🔻</div><canvas id="canvas-ruleta" width="240" height="240"></canvas></div>
         <div id="estado-sorteo" style="font-size:15px; color:#ffe066; font-weight:bold;"></div>
         <div id="resultado-ruleta"></div>
         <div id="suplentes-ruleta" style="font-size:13px; color:#d9f7ff;"></div>
-        <button class="btn-aero btn-pantalla" id="btn-notif" onclick="activarNotificaciones()">🔔 Recibir notificaciones del sorteo</button>
+        <button class="btn-aero btn-pantalla" id="btn-notif" onclick="activarNotificaciones()">🔔 Activar notificaciones</button>
       </div>
     </div>
     <div id="zona-juego">
@@ -108,122 +108,102 @@
       </div>
       <div class="caja-marco">
         <div id="pantalla-carga">
-          <div class="logo-carga-wrap"><img src="Diseño sin título (1).png" alt="Logo"><div class="logo-carga-texto">TOBIASCREA</div></div>
+          <div class="logo-carga-wrap"><img src="logo.png"><div class="logo-carga-texto">TOBIASCREA</div></div>
           <div class="texto-cargando">Cargando juego...</div>
           <div class="barra-aero-fondo"><div class="barra-aero-relleno" id="barra-carga"></div></div>
         </div>
         <iframe id="marco-scratch" width="485" height="402" frameborder="0" scrolling="no" allowfullscreen></iframe>
       </div>
       <div class="info-juego">
-        <p><span class="etiqueta-info">🎮 Cómo jugar / Descripción:</span> <span id="desc-juego-activo"></span></p>
+        <p><span class="etiqueta-info">🎮 Cómo jugar:</span> <span id="desc-juego-activo"></span></p>
         <p><span class="etiqueta-info">⭐ Créditos:</span> <span id="cred-juego-activo"></span></p>
       </div>
     </div>
     <div class="muro-friv" id="muro"></div>
     <div class="caja-comentarios">
-      <h3>💬 Dejá tu comentario (🚫 Sin malas palabras, sin nombres ofensivos y sin GIFs)</h3>
+      <h3>💬 Comentarios (🚫 Sin malas palabras, sin nombres ofensivos y sin GIFs)</h3>
       <div id="contenedor-giscus"></div>
     </div>
   </div>
   <div class="mascota-zona">
-    <div class="globo-mascota" id="texto-mascota">¡Hola! Soy la Gorrita de TobiasCrea 🧢 ¡Tocame para darte consejos!</div>
-    <img src="Diseño sin título.png" class="img-mascota" id="img-mascota" alt="Mascota" onclick="hablarMascota()">
+    <div class="globo-mascota" id="texto-mascota">¡Hola! Soy la Gorrita de TobiasCrea 🧢 ¡Tocame!</div>
+    <img src="mascota.png" class="img-mascota" id="img-mascota" onclick="hablarMascota()">
   </div>
-  <footer>🌐 Esta página lleva en línea: <span id="contador-edad" style="color:#b8ff3b;"></span></footer>
+  <footer>🌐 En línea hace: <span id="contador-edad" style="color:#b8ff3b;"></span></footer>
   <script>
     document.getElementById("link-scratch").href = "https://scratch." + "mit.edu/users/Tobiascrea/";
     document.getElementById("ico-scratch").src = "https://scratch." + "mit.edu/favicon.ico";
     document.getElementById("link-github").href = "https://github." + "com/Tobiascrea";
     document.getElementById("ico-github").src = "https://github." + "com/fluidicon.png";
 
-    const frasesMascota = [
-      "¡Tocá cualquier juego del muro azul para jugar gratis! 🎮",
-      "¡No te olvides de participar en el sorteo antes del 6 de enero! 🎄",
-      "¡Probá el botón de Pantalla Completa para jugar bien grande! ⛶",
-      "¡Seguime en Scratch y GitHub usando los botones de arriba! ⭐",
-      "¡Windows XP alpha es un simulador seguro, no afecta tu PC! 💻",
-      "¡Recordá dejar tu comentario sin malas palabras ni GIFs! 💬"
-    ];
-    let indiceFrase = 0;
+    const frases = ["¡Tocá un juego para jugar gratis! 🎮", "¡Participá del sorteo antes del 6 de enero! 🎄", "¡Probá Pantalla Completa! ⛶", "¡Seguime en Scratch y GitHub! ⭐", "¡Sin malas palabras ni GIFs en los comentarios! 💬"];
+    let idxF = 0;
     function hablarMascota() {
       const img = document.getElementById("img-mascota");
-      const globo = document.getElementById("texto-mascota");
-      img.classList.remove("salto-mascota");
-      void img.offsetWidth;
-      img.classList.add("salto-mascota");
-      globo.textContent = frasesMascota[indiceFrase];
-      indiceFrase = (indiceFrase + 1) % frasesMascota.length;
+      img.classList.remove("salto-mascota"); void img.offsetWidth; img.classList.add("salto-mascota");
+      document.getElementById("texto-mascota").textContent = frases[idxF];
+      idxF = (idxF + 1) % frases.length;
     }
 
-    function actualizarEdadWeb() {
-      const inicio = new Date(2026, 11, 19), hoy = new Date();
-      let a = hoy.getFullYear() - inicio.getFullYear(), m = hoy.getMonth() - inicio.getMonth(), d = hoy.getDate() - inicio.getDate();
-      if (d < 0) { m--; d += new Date(hoy.getFullYear(), hoy.getMonth(), 0).getDate(); }
-      if (m < 0) { a--; m += 12; }
-      document.getElementById("contador-edad").textContent = `${a} años, ${m} meses y ${d} días`;
-    }
-    actualizarEdadWeb();
+    const ini = new Date(2026, 11, 19), hoy = new Date();
+    let a = hoy.getFullYear() - ini.getFullYear(), m = hoy.getMonth() - ini.getMonth(), d = hoy.getDate() - ini.getDate();
+    if (d < 0) { m--; d += new Date(hoy.getFullYear(), hoy.getMonth(), 0).getDate(); }
+    if (m < 0) { a--; m += 12; }
+    document.getElementById("contador-edad").textContent = `${a} años, ${m} meses y ${d} días`;
 
-    const ahora = new Date(), mes = ahora.getMonth(), dia = ahora.getDate();
-    const esNavidad = (mes === 11 && dia >= 20) || (mes === 0 && dia <= 6);
-    const esDiaFinal = (mes === 0 && dia === 6);
-    const contBurbujas = document.getElementById("contenedor-burbujas");
+    const mes = hoy.getMonth(), dia = hoy.getDate();
+    const esNav = (mes === 11 && dia >= 20) || (mes === 0 && dia <= 6);
+    const esFin = (mes === 0 && dia === 6);
+    const cb = document.getElementById("contenedor-burbujas");
     for (let i = 0; i < 16; i++) {
       const b = document.createElement("div"); b.className = "burbuja";
-      const tam = Math.floor(Math.random() * 65) + 20;
-      b.style.width = tam + "px"; b.style.height = tam + "px"; b.style.left = Math.floor(Math.random() * 100) + "%";
-      b.style.animationDuration = (Math.floor(Math.random() * 12) + 8) + "s"; b.style.animationDelay = (Math.random() * 8) + "s";
-      contBurbujas.appendChild(b);
+      const t = Math.floor(Math.random() * 65) + 20;
+      b.style.width = t + "px"; b.style.height = t + "px"; b.style.left = Math.floor(Math.random() * 100) + "%";
+      b.style.animationDuration = (Math.floor(Math.random() * 12) + 8) + "s";
+      cb.appendChild(b);
     }
 
-    const participantes = ["Participante 1", "Participante 2", "Participante 3"];
-    const coloresRuleta = ["#ff4757", "#1e90ff", "#2ed573", "#ffa502", "#a55eea", "#00d2d3"];
-    function dibujarRuleta() {
-      const ctx = document.getElementById("canvas-ruleta").getContext("2d");
-      const total = participantes.length || 1, arco = (2 * Math.PI) / total;
-      ctx.clearRect(0, 0, 240, 240);
-      for (let i = 0; i < total; i++) {
-        const ang = i * arco;
-        ctx.beginPath(); ctx.moveTo(120, 120); ctx.arc(120, 120, 118, ang, ang + arco);
-        ctx.fillStyle = coloresRuleta[i % coloresRuleta.length]; ctx.fill();
-        ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.stroke();
-        ctx.save(); ctx.translate(120, 120); ctx.rotate(ang + arco / 2);
-        ctx.textAlign = "right"; ctx.fillStyle = "#fff"; ctx.font = "bold 13px Arial";
-        ctx.fillText(participantes[i].slice(0, 14), 105, 5); ctx.restore();
-      }
+    const part = ["Participante 1", "Participante 2", "Participante 3"];
+    const cols = ["#ff4757", "#1e90ff", "#2ed573", "#ffa502", "#a55eea"];
+    const ctx = document.getElementById("canvas-ruleta").getContext("2d");
+    const tot = part.length, arco = (2 * Math.PI) / tot;
+    for (let i = 0; i < tot; i++) {
+      const ang = i * arco;
+      ctx.beginPath(); ctx.moveTo(120, 120); ctx.arc(120, 120, 118, ang, ang + arco);
+      ctx.fillStyle = cols[i % cols.length]; ctx.fill(); ctx.strokeStyle = "#fff"; ctx.stroke();
+      ctx.save(); ctx.translate(120, 120); ctx.rotate(ang + arco / 2);
+      ctx.textAlign = "right"; ctx.fillStyle = "#fff"; ctx.font = "bold 13px Arial";
+      ctx.fillText(part[i], 105, 5); ctx.restore();
     }
-    dibujarRuleta();
 
     function activarNotificaciones() {
       localStorage.setItem("tobiascrea_notif", "1");
-      document.getElementById("btn-notif").textContent = "✅ ¡Notificaciones activadas!";
+      document.getElementById("btn-notif").textContent = "✅ ¡Activadas!";
       if ("Notification" in window && Notification.permission !== "granted") Notification.requestPermission();
     }
-    if (localStorage.getItem("tobiascrea_notif") === "1") document.getElementById("btn-notif").textContent = "✅ ¡Notificaciones activadas!";
+    if (localStorage.getItem("tobiascrea_notif") === "1") document.getElementById("btn-notif").textContent = "✅ ¡Activadas!";
 
-    if (esNavidad) {
+    if (esNav) {
       document.getElementById("evento-navidad").style.display = "block";
       document.getElementById("logo-principal").textContent = "🎅 TOBIASCREA 🎄";
-      for (let i = 0; i < 25; i++) {
+      for (let i = 0; i < 20; i++) {
         const c = document.createElement("div"); c.className = "copo"; c.textContent = "❄";
-        c.style.fontSize = (Math.floor(Math.random() * 16) + 12) + "px"; c.style.left = Math.floor(Math.random() * 100) + "%";
-        c.style.animationDuration = (Math.floor(Math.random() * 8) + 6) + "s"; c.style.animationDelay = (Math.random() * 6) + "s";
-        contBurbujas.appendChild(c);
+        c.style.fontSize = "16px"; c.style.left = Math.floor(Math.random() * 100) + "%";
+        c.style.animationDuration = (Math.floor(Math.random() * 8) + 6) + "s";
+        cb.appendChild(c);
       }
-      if (esDiaFinal) {
-        const total = participantes.length, idx = (ahora.getFullYear() * 7 + 3) % total, g = 360 / total;
-        const angObj = 360 * 6 + (270 - (idx * g + g / 2) + 360) % 360;
-        document.getElementById("estado-sorteo").textContent = "🎊 ¡Hoy 6 de enero finalizó el evento! Girando ruleta...";
+      if (esFin) {
+        const idx = (hoy.getFullYear() * 7 + 3) % tot, g = 360 / tot;
+        const angObj = 2160 + (270 - (idx * g + g / 2) + 360) % 360;
         setTimeout(() => { document.getElementById("canvas-ruleta").style.transform = `rotate(${angObj}deg)`; }, 600);
         setTimeout(() => {
-          document.getElementById("estado-sorteo").textContent = "🏆 ¡Sorteo finalizado!";
-          document.getElementById("resultado-ruleta").textContent = "🎉 1.º Puesto: " + participantes[idx] + " 🎉";
-          if (total > 1) document.getElementById("suplentes-ruleta").textContent = `Suplentes: 2.º ${participantes[(idx + 1) % total]}` + (total > 2 ? ` | 3.º ${participantes[(idx + 2) % total]}` : "");
+          document.getElementById("resultado-ruleta").textContent = "🎉 1.º: " + part[idx];
+          document.getElementById("suplentes-ruleta").textContent = `2.º ${part[(idx + 1) % tot]} | 3.º ${part[(idx + 2) % tot]}`;
         }, 4700);
       } else {
-        const anioReyes = mes === 11 ? ahora.getFullYear() + 1 : ahora.getFullYear();
-        const diffHoras = Math.max(1, Math.ceil((new Date(anioReyes, 0, 6) - ahora) / 3600000));
-        document.getElementById("estado-sorteo").textContent = `⏳ La ruleta gira sola en: ${Math.floor(diffHoras / 24)} días y ${diffHoras % 24} horas`;
+        const anioR = mes === 11 ? hoy.getFullYear() + 1 : hoy.getFullYear();
+        const diff = Math.max(1, Math.ceil((new Date(anioR, 0, 6) - hoy) / 3600000));
+        document.getElementById("estado-sorteo").textContent = `⏳ Gira en: ${Math.floor(diff / 24)}d ${diff % 24}h`;
       }
     }
 
@@ -234,59 +214,46 @@
     sg.setAttribute("data-category", "General");
     sg.setAttribute("data-category-id", "DIC_kwDOWaM-484DN8WG");
     sg.setAttribute("data-mapping", "pathname");
-    sg.setAttribute("data-strict", "0");
-    sg.setAttribute("data-reactions-enabled", "1");
-    sg.setAttribute("data-emit-metadata", "0");
-    sg.setAttribute("data-input-position", "top");
     sg.setAttribute("data-theme", "transparent_dark");
     sg.setAttribute("data-lang", "es");
-    sg.setAttribute("crossorigin", "anonymous");
-    sg.async = true;
+    sg.crossOrigin = "anonymous"; sg.async = true;
     document.getElementById("contenedor-giscus").appendChild(sg);
 
-    const misJuegos = [
-      { id: "1390081795", nombre: "WINDOWS XP alpha", descripcion: "Es un simulador de Windows XP, no afecta a tu PC.", creditos: "Creado por Tobiascrea." },
-      { id: "1284976922", nombre: "EAT THE MARIO", descripcion: "Usa tu dedo para cortar la cuerda y alimentar a Mario. 2026 Tobiascrea.", creditos: "Este juego fue creado por Zepto Lab y fue porteado por alguien que no recuerdo, lo siento." },
-      { id: "1192886962", nombre: "Super Mario Bros New textures.", descripcion: "¡Bienvenidos a Super Mario Bros New Textures! (Solo nivel 1-1).", creditos: "Créditos a Will_Wam por el proyecto original Super Mario Bros.." },
-      { id: "1190886836", nombre: "Kirby Super Star Ultra.", descripcion: "Presiona Z para empezar. Usa las flechas para controlar a Kirby.", creditos: "Créditos a SuperLuigi13 por el proyecto original Kirby Super Star Ultra." },
-      { id: "1186100099", nombre: "Geometry Dash Tobiascrea version", descripcion: "Hace click o toca espacio o toca flecha arriba, para saltar.", creditos: "Créditos a griffpatch por el proyecto original Geometry Dash v1.5." },
-      { id: "1178819477", nombre: "New Super Mario Bros Wii of Tobiascrea Beta (DEMO)", descripcion: "Salto arriba, mover izquierda, derecha, agachar abajo. (Es una demo).", creditos: "Creado por Tobiascrea (usé artes de otras personas)." },
-      { id: "1058048186", nombre: "FLAPPY BIRD", descripcion: "Hace clik para que el pajarito salte.", creditos: "Creado por Tobiascrea (lo hice en mi ordenador)." },
-      { id: "1043431630", nombre: "gato caza ratones 1.0", descripcion: "Atrapá todos los ratones con el gato.", creditos: "Creado por Tobiascrea." }
+    const juegos = [
+      { id: "1390081795", n: "WINDOWS XP alpha", d: "Simulador de Windows XP, no afecta tu PC.", c: "Creado por Tobiascrea." },
+      { id: "1284976922", n: "EAT THE MARIO", d: "Cortá la cuerda y alimentá a Mario.", c: "Zepto Lab (porteado por alguien que no recuerdo, lo siento)." },
+      { id: "1192886962", n: "Super Mario Bros New textures.", d: "Solo nivel 1-1.", c: "Créditos a Will_Wam." },
+      { id: "1190886836", n: "Kirby Super Star Ultra.", d: "Presiona Z para empezar. Flechas para mover.", c: "Créditos a SuperLuigi13." },
+      { id: "1186100099", n: "Geometry Dash Tobiascrea version", d: "Click, espacio o flecha arriba para saltar.", c: "Créditos a griffpatch." },
+      { id: "1178819477", n: "New Super Mario Bros Wii Beta (DEMO)", d: "Flechas para mover y saltar. (Demo).", c: "Tobiascrea (artes de otras personas)." },
+      { id: "1058048186", n: "FLAPPY BIRD", d: "Click para saltar.", c: "Creado por Tobiascrea." },
+      { id: "1043431630", n: "gato caza ratones 1.0", d: "Atrapá los ratones con el gato.", c: "Creado por Tobiascrea." }
     ];
 
     const muro = document.getElementById("muro");
-    misJuegos.forEach(j => {
+    juegos.forEach(j => {
       const t = document.createElement("div"); t.className = "cuadro-juego";
       t.onclick = () => abrirJuego(j);
-      t.innerHTML = `<img src="https://uploads.scratch.` + `mit.edu/get_image/project/${j.id}_282x210.png" alt="${j.nombre}"><div class="nombre-hover">${j.nombre}</div>`;
+      t.innerHTML = `<img src="https://uploads.scratch.` + `mit.edu/get_image/project/${j.id}_282x210.png"><div class="nombre-hover">${j.n}</div>`;
       muro.appendChild(t);
     });
 
-    let intervaloCarga;
+    let intC;
     function abrirJuego(j) {
       const p = document.getElementById("pantalla-carga"), b = document.getElementById("barra-carga"), m = document.getElementById("marco-scratch");
-      clearInterval(intervaloCarga); p.style.display = "flex"; p.style.opacity = "1"; b.style.width = "10%";
+      clearInterval(intC); p.style.display = "flex"; p.style.opacity = "1"; b.style.width = "10%";
       let prog = 10;
-      intervaloCarga = setInterval(() => { if (prog < 90) { prog += Math.floor(Math.random() * 15) + 5; if (prog > 90) prog = 90; b.style.width = prog + "%"; } }, 250);
-      m.onload = () => { clearInterval(intervaloCarga); b.style.width = "100%"; setTimeout(() => { p.style.opacity = "0"; setTimeout(() => { p.style.display = "none"; }, 400); }, 1500); };
-      document.getElementById("titulo-juego-activo").textContent = j.nombre;
-      document.getElementById("desc-juego-activo").textContent = j.descripcion;
-      document.getElementById("cred-juego-activo").textContent = j.creditos;
+      intC = setInterval(() => { if (prog < 90) { prog += 12; b.style.width = prog + "%"; } }, 250);
+      m.onload = () => { clearInterval(intC); b.style.width = "100%"; setTimeout(() => { p.style.opacity = "0"; setTimeout(() => { p.style.display = "none"; }, 400); }, 1500); };
+      document.getElementById("titulo-juego-activo").textContent = j.n;
+      document.getElementById("desc-juego-activo").textContent = j.d;
+      document.getElementById("cred-juego-activo").textContent = j.c;
       m.src = "https://turbowarp." + "org/" + j.id + "/embed?color=%230088ff";
       document.getElementById("zona-juego").style.display = "block";
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
-    function pantallaCompleta() {
-      const m = document.getElementById("marco-scratch");
-      if (m.requestFullscreen) m.requestFullscreen();
-      else if (m.webkitRequestFullscreen) m.webkitRequestFullscreen();
-    }
-    function cerrarJuego() {
-      clearInterval(intervaloCarga);
-      document.getElementById("marco-scratch").src = "";
-      document.getElementById("zona-juego").style.display = "none";
-    }
+    function pantallaCompleta() { const m = document.getElementById("marco-scratch"); if (m.requestFullscreen) m.requestFullscreen(); }
+    function cerrarJuego() { clearInterval(intC); document.getElementById("marco-scratch").src = ""; document.getElementById("zona-juego").style.display = "none"; }
   </script>
 </body>
 </html>
