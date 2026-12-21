@@ -6,7 +6,7 @@
   <title>TobiasCrea Juegos - Portal Frutiger Aero</title>
   <meta name="description" content="Jugá gratis a los juegos de Scratch de TobiasCrea: Windows XP alpha, Eat The Mario, Super Mario Bros, Kirby, Geometry Dash, Flappy Bird y más.">
   <meta name="keywords" content="Tobiascrea, TobiasCrea juegos, juegos Scratch, Frutiger Aero, Friv">
-  <link rel="icon" type="image/png" href="costume2.png">
+  <link rel="icon" type="image/png" href="Diseño sin título (1).png">
   <style>
     * { box-sizing: border-box; }
     body { margin: 0; font-family: 'Trebuchet MS', 'Segoe UI', Arial, sans-serif; background: radial-gradient(circle at 50% 15%, #5ce1ff 0%, #0088ff 45%, #003580 100%); background-attachment: fixed; color: white; min-height: 100vh; overflow-x: hidden; }
@@ -17,7 +17,8 @@
     @keyframes nevar { 0% { transform: translateY(0) rotate(0deg); opacity: 0; } 15% { opacity: 0.9; } 85% { opacity: 0.9; } 100% { transform: translateY(110vh) rotate(360deg); opacity: 0; } }
     header, .contenedor, footer { position: relative; z-index: 1; }
     header { background: linear-gradient(180deg, rgba(255,255,255,0.65) 0%, rgba(255,255,255,0.2) 50%, rgba(0,110,220,0.4) 51%, rgba(0,170,255,0.5) 100%); border-bottom: 2px solid rgba(255,255,255,0.8); box-shadow: 0 4px 15px rgba(0,20,60,0.5); padding: 14px 20px; display: flex; align-items: center; justify-content: center; gap: 16px; flex-wrap: wrap; backdrop-filter: blur(8px); }
-    .avatar-perfil { width: 96px; height: 96px; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 6px 18px rgba(0,0,0,0.6), inset 0 2px 8px rgba(255,255,255,0.9); object-fit: cover; background: #1e3cff; }
+    .marco-avatar { width: 96px; height: 96px; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 6px 18px rgba(0,0,0,0.6), inset 0 2px 8px rgba(255,255,255,0.9); overflow: hidden; background: #001a66; flex-shrink: 0; }
+    .avatar-perfil { width: 100%; height: 100%; object-fit: cover; transform: scale(1.22); display: block; }
     .logo { display: inline-block; font-size: 34px; font-weight: 900; letter-spacing: 1px; color: #ffffff; text-shadow: 0 2px 0 #004499, 0 4px 10px rgba(0,0,0,0.5); background: linear-gradient(180deg, #b8ff3b 0%, #52c41a 50%, #237804 100%); padding: 8px 26px; border-radius: 35px; border: 3px solid #ffffff; box-shadow: inset 0 3px 6px rgba(255,255,255,0.8), 0 4px 10px rgba(0,0,0,0.4); }
     .botones-sociales { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; }
     .btn-social { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; color: #ffffff; font-size: 16px; font-weight: 900; text-shadow: 0 2px 3px rgba(0,0,0,0.6); padding: 9px 18px; border-radius: 30px; border: 3px solid #ffffff; box-shadow: inset 0 3px 6px rgba(255,255,255,0.8), 0 4px 12px rgba(0,0,0,0.45); transition: transform 0.18s, filter 0.18s; }
@@ -64,18 +65,20 @@
     .caja-comentarios { background: rgba(0,30,80,0.65); border: 2px solid rgba(255,255,255,0.7); border-radius: 22px; padding: 20px; box-shadow: 0 8px 25px rgba(0,0,0,0.4); backdrop-filter: blur(8px); margin-bottom: 25px; }
     .caja-comentarios h3 { margin-top: 0; text-align: center; text-shadow: 0 2px 4px rgba(0,0,0,0.6); }
     footer { text-align: center; padding: 14px; background: rgba(0, 20, 60, 0.7); border-top: 2px solid rgba(255,255,255,0.6); font-size: 15px; font-weight: bold; text-shadow: 0 1px 3px rgba(0,0,0,0.7); }
-    /* Mascota Gorrita Flotante Interactiva */
     .mascota-zona { position: fixed; bottom: 16px; right: 16px; z-index: 20; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
-    .globo-mascota { background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(215,245,255,0.92)); color: #002b66; border: 3px solid #0088ff; border-radius: 18px; padding: 10px 14px; font-size: 13px; font-weight: bold; max-width: 225px; box-shadow: 0 6px 18px rgba(0,0,0,0.45); text-align: center; }
-    .mascota-img { width: 105px; height: auto; cursor: pointer; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.55)); animation: flotarGorrita 2.6s ease-in-out infinite; transition: transform 0.2s; }
-    .mascota-img:hover { transform: scale(1.12) rotate(-6deg); }
-    @keyframes flotarGorrita { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+    .globo-mascota { background: linear-gradient(180deg, rgba(255,255,255,0.96), rgba(215,245,255,0.94)); color: #002b66; border: 3px solid #0088ff; border-radius: 18px; padding: 10px 14px; font-size: 13px; font-weight: bold; max-width: 220px; box-shadow: 0 6px 18px rgba(0,0,0,0.45); position: relative; }
+    .globo-mascota::after { content: ""; position: absolute; bottom: -10px; right: 36px; border-width: 10px 10px 0; border-style: solid; border-color: #0088ff transparent; }
+    .img-mascota { width: 115px; height: 115px; object-fit: contain; cursor: pointer; filter: drop-shadow(0 6px 12px rgba(0,0,0,0.6)); animation: flotarMascota 2.8s ease-in-out infinite; transition: transform 0.2s; }
+    .img-mascota:hover { transform: scale(1.12); }
+    @keyframes flotarMascota { 0%, 100% { transform: translateY(0px) rotate(-3deg); } 50% { transform: translateY(-10px) rotate(3deg); } }
+    .salto-mascota { animation: saltar 0.45s ease !important; }
+    @keyframes saltar { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-28px) scale(1.15); } }
   </style>
 </head>
 <body>
   <div class="burbujas" id="contenedor-burbujas"></div>
   <header>
-    <img src="costume2.png" class="avatar-perfil" alt="Logo Tobiascrea">
+    <div class="marco-avatar"><img src="Diseño sin título (1).png" class="avatar-perfil" alt="Logo Tobiascrea"></div>
     <div class="logo" id="logo-principal">TOBIASCREA</div>
     <div class="botones-sociales">
       <a id="link-scratch" class="btn-social btn-scratch" target="_blank" rel="noopener"><img id="ico-scratch" class="icono-social" alt="Scratch">Seguime en Scratch</a>
@@ -105,7 +108,7 @@
       </div>
       <div class="caja-marco">
         <div id="pantalla-carga">
-          <div class="logo-carga-wrap"><img src="costume2.png" alt="Logo"><div class="logo-carga-texto">TOBIASCREA</div></div>
+          <div class="logo-carga-wrap"><img src="Diseño sin título (1).png" alt="Logo"><div class="logo-carga-texto">TOBIASCREA</div></div>
           <div class="texto-cargando">Cargando juego...</div>
           <div class="barra-aero-fondo"><div class="barra-aero-relleno" id="barra-carga"></div></div>
         </div>
@@ -124,7 +127,7 @@
   </div>
   <div class="mascota-zona">
     <div class="globo-mascota" id="texto-mascota">¡Hola! Soy la Gorrita de TobiasCrea 🧢 ¡Tocame para darte consejos!</div>
-    <img src="costume1.png" class="img-mascota" id="img-mascota" alt="Mascota" onclick="hablarMascota()">
+    <img src="Diseño sin título.png" class="img-mascota" id="img-mascota" alt="Mascota" onclick="hablarMascota()">
   </div>
   <footer>🌐 Esta página lleva en línea: <span id="contador-edad" style="color:#b8ff3b;"></span></footer>
   <script>
