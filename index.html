@@ -103,6 +103,7 @@
       <h2 id="titulo-juego-activo">Juego</h2>
       <div class="botones-juego">
         <button class="btn-aero btn-pantalla" onclick="pantallaCompleta()">⛶ Pantalla completa</button>
+        <a id="btn-descarga-juego" href="smb3/smb3-python.zip" download class="btn-aero" style="display:none; text-decoration:none; background:linear-gradient(180deg, #b8ff3b 0%, #52c41a 50%, #237804 100%);">⬇ Descargar para PC (Más rápido)</a>
         <button class="btn-aero btn-cerrar" onclick="cerrarJuego()">✖ Cerrar juego</button>
       </div>
       <div class="caja-marco">
@@ -116,6 +117,12 @@
       <div class="info-juego">
         <p><span class="etiqueta-info">🎮 Cómo jugar:</span> <span id="desc-juego-activo"></span></p>
         <p><span class="etiqueta-info">⭐ Créditos:</span> <span id="cred-juego-activo"></span></p>
+        <div id="guia-python" style="display:none; margin-top:12px; padding-top:10px; border-top:1px solid rgba(255,255,255,0.4); font-size:14px; line-height:1.5;">
+          <b style="color:#69dbff;">🐍 Cómo jugarlo en tu compu (si te anda lento en el navegador):</b><br>
+          1. Descargá e instalá Python gratis desde <a href="https://python.org" target="_blank" style="color:#ffe066;">python.org/downloads</a> (marcar <b>"Add Python to PATH"</b> al instalar).<br>
+          2. Abrí el símbolo del sistema (CMD) y escribí: <code style="background:#001a4d; padding:2px 6px; border-radius:4px;">pip install pygame</code><br>
+          3. Descomprimí el archivo <b>smb3-python.zip</b> y hacé doble clic en el archivo <b>.pyw</b> o <b>.bat</b> para jugar a máxima velocidad.
+        </div>
       </div>
     </div>
     <div class="muro-friv" id="muro"></div>
@@ -135,7 +142,7 @@
     document.getElementById("link-github").href = "https://github." + "com/Tobiascrea";
     document.getElementById("ico-github").src = "https://github." + "com/fluidicon.png";
 
-    const frases = ["¡Tocá un juego para jugar gratis! 🎮", "¡Participá del sorteo antes del 6 de enero! 🎄", "¡Probá Pantalla Completa! ⛶", "¡Seguime en Scratch y GitHub! ⭐", "¡Probá mi Super Mario Bros 3 hecho en Python! 🍄"];
+    const frases = ["¡Tocá un juego para jugar gratis! 🎮", "¡Participá del sorteo antes del 6 de enero! 🎄", "¡Probá Pantalla Completa! ⛶", "¡Seguime en Scratch y GitHub! ⭐", "¡Podés descargar mi Super Mario Bros 3 para jugarlo en Python! 🐍"];
     let idxF = 0;
     function hablarMascota() {
       const img = document.getElementById("img-mascota");
@@ -219,7 +226,7 @@
     document.getElementById("contenedor-giscus").appendChild(sg);
 
     const juegos = [
-      { url: "smb3/smb3.html", img: "smb3/Mario1.png", n: "Super Mario Bros 3 (Mundo 1-1)", d: "Flechas o A/D para moverte, Espacio o W para saltar, R para reiniciar. ¡Hecho originalmente en Python por Tobiascrea!", c: "Creado por Tobiascrea." },
+      { url: "smb3/smb3.html", img: "smb3/Mario1.png", descarga: "smb3/smb3-python.zip", n: "Super Mario Bros 3 (Mundo 1-1)", d: "Flechas o A/D para moverte, Espacio o W para saltar, R para reiniciar. ¡Hecho en Python por Tobiascrea!", c: "Creado por Tobiascrea." },
       { id: "1390081795", n: "WINDOWS XP alpha", d: "Simulador de Windows XP, no afecta tu PC.", c: "Creado por Tobiascrea." },
       { id: "1284976922", n: "EAT THE MARIO", d: "Cortá la cuerda y alimentá a Mario.", c: "Zepto Lab (porteado por alguien que no recuerdo, lo siento)." },
       { id: "1192886962", n: "Super Mario Bros New textures.", d: "Solo nivel 1-1.", c: "Créditos a Will_Wam." },
@@ -249,6 +256,10 @@
       document.getElementById("titulo-juego-activo").textContent = j.n;
       document.getElementById("desc-juego-activo").textContent = j.d;
       document.getElementById("cred-juego-activo").textContent = j.c;
+      const btnDesc = document.getElementById("btn-descarga-juego");
+      const guiaPy = document.getElementById("guia-python");
+      if (j.descarga) { btnDesc.href = j.descarga; btnDesc.style.display = "inline-block"; guiaPy.style.display = "block"; }
+      else { btnDesc.style.display = "none"; guiaPy.style.display = "none"; }
       m.src = j.url ? j.url : ("https://turbowarp." + "org/" + j.id + "/embed?color=%230088ff");
       document.getElementById("zona-juego").style.display = "block";
       window.scrollTo({ top: 0, behavior: "smooth" });
