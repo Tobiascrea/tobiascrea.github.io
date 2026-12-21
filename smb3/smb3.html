@@ -1,1 +1,311 @@
-Opa gangastyle
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Super Mario Bros 3 - Mundo 1-1</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: #000; overflow: hidden; display: flex; justify-content: center; align-items: center; height: 100vh; font-family: 'Courier New', monospace; }
+    canvas { display: block; width: 100vw; height: 100vh; object-fit: contain; image-rendering: pixelated; }
+  </style>
+</head>
+<body>
+  <canvas id="juego" width="960" height="600"></canvas>
+  <script>
+    const canvas = document.getElementById("juego");
+    const ctx = canvas.getContext("2d");
+    const ANCHO_NIVEL = 9600, META_X = 9168, META_Y = 416;
+    let camara_x = 0, pos_x = 96, pos_y = 512, velocidad_y = 0, en_el_suelo = true;
+    let tecla_izq = false, tecla_der = false, mirando_der = true, frame_anim = 0;
+    let puntos = 0, vidas = 3, tiene_escudo = false, invuln = 0, terminado = false, victoria = false;
+
+    const sonidos = {
+      salto: new Audio("salto.wav"),
+      moneda: new Audio("moneda.wav"),
+      aplastar: new Audio("aplastar.wav"),
+      up: new Audio("1up.wav"),
+      gameover: new Audio("game over.wav")
+    };
+    const musica = new Audio("smb3_ovr1.mp3");
+    musica.loop = true; musica.volume = 0.5;
+    let musicaIniciada = false;
+    function iniciarMusica() { if (!musicaIniciada) { musica.play().catch(()=>{}); musicaIniciada = true; } }
+    function tocar(s) { try { sonidos[s].currentTime = 0; sonidos[s].play().catch(()=>{}); } catch(e){} }
+    const nombresImgs = {
+      p_si: "el no se que rosa1.png", p_s: "el no se que rosa1 - copia.png", p_sd: "el no se que rosa1 - copia (2).png",
+      p_i: "el no se que rosa1 - copia (3).png", p_c: "el no se que rosa1 - copia (4).png", p_d: "el no se que rosa1 - copia (5).png",
+      p_ii: "el no se que rosa1 - copia (6).png", p_inf: "el no se que rosa1 - copia (7).png", p_id: "el no se que rosa1 - copia (8).png",
+      ladrillo: "ladrillo.png", madera: "bloque_de_madera-removebg-preview.png",
+      b_moneda: "bloque de monedas.png", b_oro: "bloque_de_oro-removebg-preview.png",
+      tub_boca: "tuberia.png", tub_cuerpo: "tuberia abajo.png",
+      meta: "meta.png", moneda: "moneda.png", hongo: "1up.png", goomba: "goomba.png",
+      m1: "Mario1.png", m2: "Mario2.png", m3: "Mario3.png", m4: "Mario4.png", fondo: "fondo3.png"
+    };
+    const imgs = {};
+    let cargadas = 0, totalImgs = Object.keys(nombresImgs).length;
+    for (let k in nombresImgs) {
+      imgs[k] = new Image();
+      imgs[k].onload = imgs[k].onerror = () => { cargadas++; if (cargadas === totalImgs) prepararNivel(); };
+      imgs[k].src = nombresImgs[k];
+    }
+
+    function voltearImg(img) {
+      const c = document.createElement("canvas"); c.width = img.width || 16; c.height = img.height || 16;
+      const x = c.getContext("2d"); x.translate(c.width, 0); x.scale(-1, 1); x.drawImage(img, 0, 0);
+      return c;
+    }
+
+    function limpiarBlanco(img) {
+      const c = document.createElement("canvas"); c.width = img.width || 32; c.height = img.height || 32;
+      const x = c.getContext("2d"); x.drawImage(img, 0, 0);
+      const d = x.getImageData(0, 0, c.width, c.height);
+      for (let i = 0; i < d.data.length; i += 4) {
+        if (d.data[i] > 235 && d.data[i+1] > 235 && d.data[i+2] > 235) d.data[i+3] = 0;
+      }
+      x.putImageData(d, 0, 0); return c;
+    }
+
+    function tenirPieza(img, hex) {
+      const rn = parseInt(hex.slice(1,3), 16), gn = parseInt(hex.slice(3,5), 16), bn = parseInt(hex.slice(5,7), 16);
+      const c = document.createElement("canvas"); c.width = img.width || 16; c.height = img.height || 16;
+      const x = c.getContext("2d"); x.drawImage(img, 0, 0);
+      const d = x.getImageData(0, 0, c.width, c.height);
+      for (let i = 0; i < d.data.length; i += 4) {
+        if (d.data[i+3] === 0) continue;
+        const r = d.data[i], g = d.data[i+1], b = d.data[i+2];
+        if (!(Math.abs(r-g) < 18 && Math.abs(g-b) < 18 && r < 140)) {
+          d.data[i] = rn; d.data[i+1] = gn; d.data[i+2] = bn;
+        }
+      }
+      x.putImageData(d, 0, 0); return c;
+    }
+    function crearTexPlataforma(w, h, color) {
+      const p = {
+        si: tenirPieza(imgs.p_si, color), s: tenirPieza(imgs.p_s, color), sd: tenirPieza(imgs.p_sd, color),
+        i: tenirPieza(imgs.p_i, color), c: tenirPieza(imgs.p_c, color), d: tenirPieza(imgs.p_d, color),
+        ii: tenirPieza(imgs.p_ii, color), inf: tenirPieza(imgs.p_inf, color), id: tenirPieza(imgs.p_id, color)
+      };
+      const pw = (p.c.width || 16) * 3, ph = (p.c.height || 16) * 3;
+      const cols = Math.max(2, Math.round(w / pw)), filas = Math.max(2, Math.round(h / ph));
+      const c = document.createElement("canvas"); c.width = cols * pw; c.height = filas * ph;
+      const x = c.getContext("2d"); x.imageSmoothingEnabled = false;
+      x.fillStyle = color; x.fillRect(0, 0, c.width, c.height);
+      for (let f = 0; f < filas; f++) {
+        for (let col = 0; col < cols; col++) {
+          let pz = p.c;
+          if (f === 0 && col === 0) pz = p.si;
+          else if (f === 0 && col === cols - 1) pz = p.sd;
+          else if (f === filas - 1 && col === 0) pz = p.ii;
+          else if (f === filas - 1 && col === cols - 1) pz = p.id;
+          else if (f === 0) pz = p.s;
+          else if (f === filas - 1) pz = p.inf;
+          else if (col === 0) pz = p.i;
+          else if (col === cols - 1) pz = p.d;
+          x.drawImage(pz, col * pw, f * ph, pw, ph);
+        }
+      }
+      return c;
+    }
+
+    const pozos = [[3456, 3696], [5328, 5472]];
+    const platDatos = [
+      [672, 464, 768, 560, "#f8b8a8"], [864, 464, 1104, 560, "#58d854"],
+      [1104, 416, 1248, 560, "#a8e4fc"], [1200, 368, 1296, 560, "#ffffff"],
+      [4128, 464, 4416, 560, "#58d854"], [4320, 416, 4608, 560, "#f8b8a8"],
+      [4512, 368, 4896, 560, "#a8e4fc"], [4416, 128, 4608, 224, "#f8b8a8"],
+      [7344, 464, 7440, 560, "#f8b8a8"], [7440, 320, 7536, 560, "#58d854"]
+    ];
+    let plataformas = [], marioSprites = {}, metaLimpia, colorCielo = "#9ce8f8";
+
+    const goombasInit = [
+      {x:600,y:536,vel:-3},{x:1450,y:536,vel:-3},{x:2150,y:536,vel:-3},
+      {x:4600,y:320,vel:-2},{x:4700,y:320,vel:-2},{x:4800,y:320,vel:-2},
+      {x:5100,y:536,vel:-3},{x:6350,y:536,vel:-3},{x:7100,y:536,vel:-4}
+    ];
+    let goombas = [], hongoRojo = {x:-500,y:-500,vel:3,activo:false}, hongo1up = {x:-500,y:-500,vel:3,activo:false};
+    const bloquesIntInit = [
+      {x:288,y:384,tipo:"moneda"},{x:336,y:384,tipo:"hongo"},{x:432,y:240,tipo:"moneda"},
+      {x:480,y:240,tipo:"1up"},{x:720,y:312,tipo:"moneda"},{x:960,y:312,tipo:"moneda"},
+      {x:1680,y:384,tipo:"moneda"},{x:4992,y:336,tipo:"hongo"},{x:6672,y:384,tipo:"moneda"},{x:6720,y:384,tipo:"moneda"}
+    ];
+    let bloquesInt = [];
+    const maderaCoords = [[1680,536],[4944,432],[4992,432],[5040,432]];
+    const ladrillosCoords = [
+      [4896,336],[4944,336],[5232,536],[5280,536],[5280,488],[5520,536],[5520,488],[5568,536],
+      [6480,536],[6528,536],[6528,488],[6576,536],[6576,488],[6576,440],[6624,536],[6624,488],[6624,440],[6624,392],
+      [6768,536],[6768,488],[6768,440],[6768,392],[6816,536],[6816,488],[6816,440],[6864,536],[6864,488],[6912,536]
+    ];
+    let ladrillos = [];
+    const tuberias = [{x:816,c:1},{x:5856,c:1},{x:6144,c:2},{x:7968,c:1},{x:8256,c:1}];
+    const monedasInit = [
+      [2592,520],[2640,520],[2688,520],[2736,520],[2784,520],[2832,520],[3456,410],[3504,360],[3552,320],[3600,360],[3648,410],
+      [4464,80],[4512,80],[4560,80],[4944,240],[4992,240],[5040,240],[5328,410],[5376,360],[5424,410],[6672,310],[6720,310]
+    ];
+    let monedas = [], popups = [];
+    function prepararNivel() {
+      plataformas = platDatos.map(([x1, y1, x2, y2, col]) => {
+        const tex = crearTexPlataforma(x2 - x1, y2 - y1, col);
+        const cx = (x1 + x2) / 2, top = y2 >= 550 ? 560 - tex.height : y1;
+        return { x1: cx - tex.width / 2, y1: top, x2: cx + tex.width / 2, y2: top + tex.height, tex };
+      });
+      marioSprites = {
+        qi: imgs.m1, si: imgs.m2, c1i: imgs.m3, c2i: imgs.m4,
+        qd: voltearImg(imgs.m1), sd: voltearImg(imgs.m2), c1d: voltearImg(imgs.m3), c2d: voltearImg(imgs.m4)
+      };
+      metaLimpia = limpiarBlanco(imgs.meta);
+      reiniciarJuego();
+      requestAnimationFrame(bucleJuego);
+    }
+
+    function reiniciarJuego() {
+      pos_x = 96; pos_y = 512; velocidad_y = 0; en_el_suelo = true; camara_x = 0;
+      puntos = 0; vidas = 3; tiene_escudo = false; invuln = 0; mirando_der = true;
+      terminado = false; victoria = false;
+      bloquesInt = bloquesIntInit.map(b => ({...b, usado: false}));
+      ladrillos = ladrillosCoords.map(([x, y]) => ({x, y, roto: false}));
+      goombas = goombasInit.map(g => ({...g, vy: 0, vivo: true}));
+      monedas = monedasInit.map(([x, y]) => ({x, y, activa: true}));
+      hongoRojo.activo = false; hongo1up.activo = false; popups = [];
+      if (musicaIniciada) { musica.currentTime = 0; musica.play().catch(()=>{}); }
+    }
+
+    function perderVida(xSeg) {
+      vidas--; tiene_escudo = false; invuln = 60;
+      if (vidas <= 0) { musica.pause(); tocar("gameover"); terminado = true; return; }
+      pos_x = xSeg; pos_y = 450; velocidad_y = 0; camara_x = max(0, pos_x - 200);
+    }
+
+    window.addEventListener("keydown", e => {
+      iniciarMusica();
+      if (e.code === "ArrowLeft" || e.code === "KeyA") { tecla_izq = true; mirando_der = false; }
+      if (e.code === "ArrowRight" || e.code === "KeyD") { tecla_der = true; mirando_der = true; }
+      if (e.code === "Space" || e.code === "ArrowUp" || e.code === "KeyW") {
+        e.preventDefault();
+        if (en_el_suelo && !terminado) { velocidad_y = -23; en_el_suelo = false; tocar("salto"); }
+      }
+      if (e.code === "KeyR") reiniciarJuego();
+    });
+    window.addEventListener("keyup", e => {
+      if (e.code === "ArrowLeft" || e.code === "KeyA") { tecla_izq = false; if (tecla_der) mirando_der = true; }
+      if (e.code === "ArrowRight" || e.code === "KeyD") { tecla_der = false; if (tecla_izq) mirando_der = false; }
+    });
+    function bucleJuego() {
+      if (!terminado) {
+        if (invuln > 0) invuln--;
+        const bloques = [...maderaCoords, ...ladrillos.filter(l=>!l.roto).map(l=>[l.x,l.y]), ...bloquesInt.map(b=>[b.x,b.y])];
+        tuberias.forEach(t => { for (let c = 0; c <= t.c; c++) bloques.push([t.x, 536 - c * 48]); });
+        for (let ty = 24; ty < 240; ty += 48) bloques.push([7968, ty]);
+
+        let nx = Math.max(camara_x + 25, Math.min(ANCHO_NIVEL - 25, pos_x + (tecla_der ? 8 : 0) - (tecla_izq ? 8 : 0)));
+        let choca = false;
+        for (let [bx, by] of bloques) {
+          if (Math.abs(nx - bx) < 44 && Math.abs(pos_y - by) < 42) { choca = true; pos_x = pos_x < bx ? bx - 44 : bx + 44; break; }
+        }
+        if (!choca) pos_x = nx;
+        if (pos_x - camara_x > 480 && camara_x < ANCHO_NIVEL - 960) camara_x = pos_x - 480;
+
+        let pyAnt = pos_y; velocidad_y += 1; pos_y += velocidad_y; en_el_suelo = false;
+        for (let [bx, by] of bloques) {
+          if (velocidad_y >= 0 && Math.abs(pos_x - bx) < 38 && pos_y >= by - 62 && pos_y <= by - 35) { pos_y = by - 48; velocidad_y = 0; en_el_suelo = true; }
+        }
+        for (let p of plataformas) {
+          if (velocidad_y >= 0 && pos_x >= p.x1 - 10 && pos_x <= p.x2 + 10 && pyAnt + 24 <= p.y1 + 14 && pos_y + 24 >= p.y1) { pos_y = p.y1 - 24; velocidad_y = 0; en_el_suelo = true; }
+        }
+        const enPozo = pozos.some(([a, b]) => pos_x > a + 10 && pos_x < b - 10);
+        if (!enPozo && pos_y >= 512) { pos_y = 512; velocidad_y = 0; en_el_suelo = true; }
+        if (pos_y > 630) {
+          let xRet = 96; pozos.forEach(([a, b]) => { if (pos_x >= a - 150 && pos_x <= b + 150) xRet = a - 100; });
+          perderVida(xRet);
+        }
+
+        for (let [bx, by] of bloques) {
+          if (Math.abs(pos_x - bx) < 38 && pos_y - by > 0 && pos_y - by < 68 && velocidad_y < 0) {
+            velocidad_y = 3;
+            bloquesInt.forEach(bm => {
+              if (bm.x === bx && bm.y === by && !bm.usado) {
+                bm.usado = true;
+                if (bm.tipo === "moneda") { puntos += 100; tocar("moneda"); popups.push({x:bx,y:by-55,t:"moneda",f:18}); }
+                else if (bm.tipo === "hongo") { hongoRojo = {x:bx,y:by-50,vel:3,activo:true}; tocar("up"); }
+                else if (bm.tipo === "1up") { hongo1up = {x:bx,y:by-50,vel:3,activo:true}; tocar("up"); }
+              }
+            });
+            ladrillos.forEach(bl => { if (bl.x === bx && bl.y === by && !bl.roto) { bl.roto = true; puntos += 50; tocar("aplastar"); } });
+            break;
+          }
+        }
+
+        [ [hongoRojo, true], [hongo1up, false] ].forEach(([h, esRojo]) => {
+          if (!h.activo) return;
+          h.x += h.vel; if (h.y < 536) h.y += 4;
+          if (bloques.some(([bx, by]) => Math.abs(h.x - bx) < 40 && Math.abs(h.y - by) < 35)) h.vel = -h.vel;
+          if (Math.abs(pos_x - h.x) < 48 && Math.abs(pos_y - h.y) < 55) {
+            h.activo = false; tocar("up");
+            if (esRojo) { tiene_escudo = true; puntos += 500; popups.push({x:pos_x,y:pos_y-60,txt:"POWER UP! +500",col:"#ff3300",f:30}); }
+            else { vidas++; popups.push({x:pos_x,y:pos_y-60,txt:"1-UP!",col:"#00a800",f:30}); }
+          }
+        });
+
+        goombas.forEach(g => {
+          if (!g.vivo || Math.abs(g.x - pos_x) > 950) return;
+          let sgx = g.x + g.vel;
+          let reb = sgx <= 30 || sgx >= ANCHO_NIVEL - 30 || pozos.some(([a,b]) => Math.abs(sgx-a)<22 || Math.abs(sgx-b)<22) || bloques.some(([bx,by]) => Math.abs(sgx-bx)<45 && Math.abs(g.y-by)<38);
+          if (reb) g.vel = -g.vel; else g.x = sgx;
+          let gya = g.y; g.vy += 1; g.y += g.vy;
+          plataformas.forEach(p => { if (g.vy >= 0 && g.x >= p.x1 && g.x <= p.x2 && gya + 24 <= p.y1 + 14 && g.y + 24 >= p.y1) { g.y = p.y1 - 24; g.vy = 0; } });
+          if (g.y >= 536) { g.y = 536; g.vy = 0; }
+          if (Math.abs(pos_x - g.x) < 42 && Math.abs(pos_y - g.y) < 55) {
+            if (velocidad_y > 0 && pos_y < g.y) { g.vivo = false; velocidad_y = -13; puntos += 200; tocar("aplastar"); }
+            else if (invuln === 0) { if (tiene_escudo) { tiene_escudo = false; invuln = 60; tocar("aplastar"); } else perderVida(Math.max(80, camara_x + 80)); }
+          }
+        });
+
+        monedas.forEach(m => { if (m.activa && Math.hypot(pos_x - m.x, pos_y - m.y) < 55) { m.activa = false; puntos += 100; tocar("moneda"); } });
+        if (Math.hypot(pos_x - META_X, pos_y - META_Y) < 75 || pos_x >= META_X) { musica.pause(); tocar("up"); terminado = true; victoria = true; }
+      }
+
+      ctx.fillStyle = colorCielo; ctx.fillRect(0, 0, 960, 600);
+      const fw = (imgs.fondo.width || 512) * 1.5, fh = (imgs.fondo.height || 400) * 1.5;
+      const df = camara_x % fw;
+      for (let i = 0; i < 3; i++) ctx.drawImage(imgs.fondo, i * fw - df, 600 - fh, fw, fh);
+      ctx.fillStyle = "#000"; ctx.fillRect(8736 - camara_x, 0, 1200, 560);
+      ctx.fillStyle = "#fff"; for (let i = 0; i < 28; i++) ctx.fillRect((i % 2 === 0 ? 8736 : 8726) - camara_x, i * 20, i % 2 === 0 ? 6 : 16, 20);
+      plataformas.forEach(p => ctx.drawImage(p.tex, p.x1 - camara_x, p.y1));
+      pozos.forEach(([a, b]) => { ctx.fillStyle = colorCielo; ctx.fillRect(a - camara_x, 558, b - a, 47); });
+      maderaCoords.forEach(([bx, by]) => ctx.drawImage(imgs.madera, bx - camara_x - 24, by - 24, 48, 48));
+      ladrillos.forEach(l => { if (!l.roto) ctx.drawImage(imgs.ladrillo, l.x - camara_x - 24, l.y - 24, 48, 48); });
+      bloquesInt.forEach(b => ctx.drawImage(b.usado ? imgs.b_oro : imgs.b_moneda, b.x - camara_x - 24, b.y - 24, 48, 48));
+      tuberias.forEach(t => {
+        for (let c = 0; c < t.c; c++) ctx.drawImage(imgs.tub_cuerpo, t.x - camara_x - 48, 560 - (c + 1) * 48, 96, 48);
+        ctx.drawImage(imgs.tub_boca, t.x - camara_x - 48, 560 - (t.c + 1) * 48, 96, 48);
+      });
+      for (let i = 0; i < 4; i++) ctx.drawImage(imgs.tub_cuerpo, 7968 - camara_x - 48, i * 48, 96, 48);
+      ctx.drawImage(imgs.tub_boca, 7968 - camara_x - 48, 192, 96, 48);
+      monedas.forEach(m => { if (m.activa) ctx.drawImage(imgs.moneda, m.x - camara_x - 16, m.y - 16, 32, 32); });
+      goombas.forEach(g => { if (g.vivo) ctx.drawImage(imgs.goomba, g.x - camara_x - 24, g.y - 24, 48, 48); });
+      if (hongoRojo.activo) ctx.drawImage(imgs.hongo, hongoRojo.x - camara_x - 20, hongoRojo.y - 20, 40, 40);
+      if (hongo1up.activo) ctx.drawImage(imgs.hongo, hongo1up.x - camara_x - 20, hongo1up.y - 20, 40, 40);
+      if (metaLimpia) ctx.drawImage(metaLimpia, META_X - camara_x - 36, META_Y - 36, 72, 72);
+
+      let sp = mirando_der ? marioSprites.qd : marioSprites.qi;
+      if (!en_el_suelo) sp = mirando_der ? marioSprites.sd : marioSprites.si;
+      else if (tecla_der !== tecla_izq) { frame_anim++; const p = Math.floor(frame_anim / 4) % 3; sp = mirando_der ? [marioSprites.c1d, marioSprites.c2d, marioSprites.qd][p] : [marioSprites.c1i, marioSprites.c2i, marioSprites.qi][p]; }
+      if (sp && !(invuln > 0 && Math.floor(invuln / 3) % 2 === 0)) ctx.drawImage(sp, pos_x - camara_x - 24, pos_y - 24, 48, 48);
+
+      popups = popups.filter(p => p.f-- > 0);
+      popups.forEach(p => { if (p.t) ctx.drawImage(imgs.moneda, p.x - camara_x - 16, p.y - 16, 32, 32); else { ctx.fillStyle = p.col; ctx.font = "bold 20px Courier New"; ctx.fillText(p.txt, p.x - camara_x - 60, p.y); } });
+
+      ctx.fillStyle = "#000"; ctx.font = "bold 24px Courier New";
+      ctx.fillText("PUNTOS: " + puntos, 30, 42); ctx.fillText("VIDAS: " + vidas, 790, 42);
+      if (terminado) {
+        ctx.fillStyle = "rgba(0,0,0,0.6)"; ctx.fillRect(0, 0, 960, 600);
+        ctx.textAlign = "center"; ctx.fillStyle = victoria ? "#ffd700" : "#ff3333"; ctx.font = "bold 36px Courier New";
+        ctx.fillText(victoria ? "¡MUNDO 1-1 COMPLETADO!" : "GAME OVER (Presiona R)", 480, 270);
+        ctx.fillStyle = "#fff"; ctx.font = "bold 20px Courier New";
+        ctx.fillText("PUNTOS FINALES: " + puntos + " - Presiona R para reiniciar", 480, 320);
+        ctx.textAlign = "left";
+      }
+      requestAnimationFrame(bucleJuego);
+    }
+  </script>
+</body>
+</html>
